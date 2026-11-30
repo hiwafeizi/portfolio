@@ -209,24 +209,12 @@
                   ]
                 },
                 {
-                  "text": "Cut runtime of 8 finance KPIs (reserves and monthly payments) from over a day to 15 minutes, and owned them from analysis and sign off with domain seniors to production. Mapped the shared logic first (30% to 80% overlap), then built reusable base models on the raw vault: 30 to 40 models became 12.",
-                  "project": "finance KPI rebuild",
-                  "skills": [
-                    "dbt",
-                    "SQL",
-                    "Snowflake",
-                    "Data modeling",
-                    "Cross-team coordination"
-                  ]
-                },
-                {
-                  "text": "Found a years-old double count in a payments KPI: each transaction repeated in every reporting month instead of counting once. Walked the source system's senior developer through it, got it fixed at the source too, and validated all 8 KPIs before and after in preprod and production.",
+                  "text": "Found during a finance KPI rebuild that a transaction KPI had counted the same payment in every reporting month instead of once; walked the source system's senior developer through it and it was fixed at the source.",
                   "project": "finance KPI rebuild",
                   "skills": [
                     "SQL",
                     "Data quality",
                     "Data validation",
-                    "Parity testing",
                     "Cross-team coordination"
                   ]
                 },
@@ -361,12 +349,22 @@
                   ]
                 },
                 {
-                  "text": "Introduced Claude Code to the Data Office and wrote the repo-level guide files that standardize how it's used: plan-before-code and review conventions baked into the repo context, so they applied to every engineer who touched the codebase.",
-                  "project": "AI tooling adoption",
+                  "text": "Initiated the Data Office's shared Claude skills in its main repo: a skill that guided developers in creating new skills from instructions and templates, plus skills for Snowflake, Confluence, the team's way of working and a project level example; gathered feedback from developers, governance and the architect to extend it with repo knowledge and the target architecture.",
+                  "project": "shared Claude skills",
                   "skills": [
                     "Claude Code",
                     "AI-assisted development",
                     "Prompt engineering",
+                    "Documentation",
+                    "Snowflake"
+                  ]
+                },
+                {
+                  "text": "Brought Claude Code into the Data Office: wrote the guide new users started from, ran a hands on session for the data analysts, and built a Confluence read and write skill for agents.",
+                  "project": "AI tooling adoption",
+                  "skills": [
+                    "Claude Code",
+                    "AI-assisted development",
                     "Documentation"
                   ]
                 },
