@@ -25,20 +25,17 @@
     "url": "https://hiwafeizi.com/"
   },
   "keywords": [
+    "AI",
     "Python",
-    "OpenAI API",
-    "Document parsing",
-    "Multilingual",
-    "Translation",
-    "Computer vision",
-    "Snowflake",
-    "Snowflake API",
-    "Data governance",
-    "Data quality",
-    "Automation",
-    "AI-assisted development",
+    "LLMs",
     "Prompt engineering",
-    "LLM API chaining"
+    "Documentation",
+    "Metadata-driven pipelines",
+    "Snowflake",
+    "APIs",
+    "Data governance",
+    "AI-assisted development",
+    "Automation"
   ],
   "url": "https://hiwafeizi.com/blog/automating-multilingual-documentation",
   "mainEntityOfPage": "https://hiwafeizi.com/blog/automating-multilingual-documentation"
@@ -112,7 +109,7 @@
     <a class="backlink" href="index.html">&#8592; All blogs</a>
     <h1>No Docs, Just Data: Automating Documentation Across 80 Multilingual Files</h1>
     <p class="meta">May 14, 2026 &middot; 7 min read &middot; by <a href="../index.html">Hiwa Feizi</a></p>
-    <div class="tags"><a href="index.html?tag=Python">Python</a><a href="index.html?tag=OpenAI API">OpenAI API</a><a href="index.html?tag=Document parsing">Document parsing</a><a href="index.html?tag=Multilingual">Multilingual</a><a href="index.html?tag=Translation">Translation</a><a href="index.html?tag=Computer vision">Computer vision</a><a href="index.html?tag=Snowflake">Snowflake</a><a href="index.html?tag=Snowflake API">Snowflake API</a><a href="index.html?tag=Data governance">Data governance</a><a href="index.html?tag=Data quality">Data quality</a><a href="index.html?tag=Automation">Automation</a><a href="index.html?tag=AI-assisted development">AI-assisted development</a><a href="index.html?tag=Prompt engineering">Prompt engineering</a><a href="index.html?tag=LLM API chaining">LLM API chaining</a></div>
+    <div class="tags"><a href="index.html?tag=AI">AI</a><a href="index.html?tag=Python">Python</a><a href="index.html?tag=LLMs">LLMs</a><a href="index.html?tag=Prompt engineering">Prompt engineering</a><a href="index.html?tag=Documentation">Documentation</a><a href="index.html?tag=Metadata-driven pipelines">Metadata-driven pipelines</a><a href="index.html?tag=Snowflake">Snowflake</a><a href="index.html?tag=APIs">APIs</a><a href="index.html?tag=Data governance">Data governance</a><a href="index.html?tag=AI-assisted development">AI-assisted development</a><a href="index.html?tag=Automation">Automation</a></div>
     <article>
 <h2>TL;DR</h2>
 <p>At enterprise scale, data documentation lives across PDFs, Word documents, Excel files, and PowerPoints, in multiple languages, with embedded images and charts. Consolidating that into structured, queryable documentation that audit, business, data analysts, data scientists, and governance can all use is impractical manually at this scale. I built a pipeline that translates, parses, extracts charts, cross-references against the live Snowflake schema, and outputs Excel ready for our internal documentation platform, with AI assumptions clearly separated from verified facts and every claim traceable back to its source. Documentation produced for 70 tables from 80 source files. Same code now powering rollout across 700+ more source tables.</p>
@@ -182,8 +179,6 @@
 <p>Excel is fine as a deliverable. It's not fine as a system. The moment a schema shifts, the Excel goes stale and someone has to rerun the pipeline. The right second iteration of this project is putting the descriptions, owners, and notes directly into the dbt model definitions, so when a column gets added or renamed, the documentation moves with it. The pipeline I built was the bootstrap. dbt is where the docs should actually live.</p>
 <h3>I love JSON</h3>
 <p>I underestimated how much I'd come to love JSON in this project. Every step writes JSON and reads JSON. When something looks wrong in the final Excel, I open one file and the answer is right there. When I wanted to rewire two steps, the only thing that mattered was that the JSON shape held. For a pipeline like this, JSON is the format that just keeps paying off: easy to write, easy to read, easy to debug.</p>
-<hr />
-<p><em>Tags: Python · OpenAI API · Document parsing · Multilingual · Translation · Computer vision · Snowflake · Snowflake API · Data governance · Data quality · Automation · AI-assisted development · Prompt engineering · LLM API chaining · JSON · Excel</em></p>
     </article>
     <div class="foot">
       Written by Hiwa Feizi. <a href="index.html">All blogs</a> &middot; <a href="../index.html">Portfolio</a> &middot; <a href="/resume.json">CV as JSON</a>

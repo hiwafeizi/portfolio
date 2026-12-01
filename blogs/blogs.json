@@ -6,13 +6,14 @@
     "date": "2026-10-04",
     "summary": "Spotify stopped giving new apps audio features and previews, so I built a small local app that finds the audio itself, scores every song with Essentia's mood models, clusters the scores into 24 moods, and pushes them back as playlists. 3,197 songs analysed, 2,741 in a playlist, and an interactive map of all of them, with playback.",
     "tags": [
+      "AI",
       "Python",
       "Flask",
-      "scikit-learn",
-      "NumPy",
       "JavaScript",
+      "Machine learning",
+      "NumPy",
+      "APIs",
       "Data visualization",
-      "Model deployment",
       "AI-assisted development"
     ],
     "readTime": "5 min",
@@ -30,7 +31,10 @@
       "dbt",
       "Snowflake",
       "SQL",
-      "Automation"
+      "Schema matching",
+      "Large-scale migrations",
+      "Automation",
+      "AI"
     ],
     "readTime": "6 min",
     "cover": null
@@ -43,11 +47,8 @@
     "summary": "A model that builds green every morning looks alive, and it can still be dead. 400 of our models were updating on schedule, loading fresh data daily, and feeding nothing anyone needed. The method that finds them: enumerate the endpoints that legitimately matter, walk the dependency graph upstream, and everything outside that closure must argue for its life, with parents, children, and downstream trees attached so review is context, not archaeology.",
     "tags": [
       "dbt",
-      "Snowflake",
       "Data lineage",
-      "Data quality",
-      "Python",
-      "Automation"
+      "Python"
     ],
     "readTime": "4 min",
     "cover": null
@@ -61,10 +62,11 @@
     "tags": [
       "dbt",
       "Snowflake",
-      "Data lineage",
-      "Data quality",
+      "SQL",
       "Python",
-      "Automation"
+      "Data lineage",
+      "Metadata-driven pipelines",
+      "Data governance"
     ],
     "readTime": "5 min",
     "cover": null
@@ -79,8 +81,8 @@
       "dbt",
       "Snowflake",
       "SQL",
+      "Jinja",
       "Data quality",
-      "Data validation",
       "Data lineage",
       "Automation"
     ],
@@ -94,12 +96,16 @@
     "date": "2026-07-23",
     "summary": "I trained a Mad Pod Racing bot end to end: GPU-parallel PPO self-play, DAgger imitation of a blocker I could not beat, then leagues that evolved past the teacher. The real output was a recipe. A detailed low-noise reward designed before training, a small league of 15 with a drop system, and evaluation kept separate from training. With those from day one, three weeks becomes three days. The shipped bot ranked 459th of 233,508 worldwide, top 0.2%, in Python, with every fight an interactive replay of a real recorded match.",
     "tags": [
+      "AI",
       "Reinforcement learning",
       "Neural networks",
+      "Simulation",
       "PyTorch",
-      "Python",
       "NumPy",
-      "CodinGame"
+      "Python",
+      "Games",
+      "Machine learning",
+      "Data visualization"
     ],
     "readTime": "11 min",
     "cover": null
@@ -110,10 +116,10 @@
     "date": "2026-06-21",
     "summary": "How I turned an 8-hour source-onboarding task into a Copilot prompt that anyone on the team can run, with the dbt parse trick and Snowflake validation baked in. The speed wasn't the point: the knowledge moving out of a few people's heads and into the prompt was.",
     "tags": [
+      "AI",
       "AI-assisted development",
       "Prompt engineering",
       "Automation",
-      "Documentation",
       "dbt",
       "Snowflake",
       "SQL"
@@ -128,16 +134,14 @@
     "date": "2026-06-14",
     "summary": "A Python pipeline that generates niche-specific memes with Grok, validates each batch with a second LLM pass, renders 20 PIL templates, and posts on a schedule via GCP Cloud Functions and Cloud Tasks. Two execution modes (eager pre-render and lazy render-on-demand) share one codebase. Ran it on 3 LinkedIn pages until LinkedIn capped me from creating more.",
     "tags": [
+      "AI",
       "Python",
-      "Grok API",
-      "LLM API chaining",
+      "LLMs",
       "Prompt engineering",
-      "AI-assisted development",
-      "Automation",
+      "APIs",
       "PostgreSQL",
-      "GCP Cloud Functions",
-      "GCP Cloud Tasks",
-      "GCP Cloud Storage"
+      "GCP",
+      "Automation"
     ],
     "readTime": "11 min",
     "cover": null,
@@ -149,20 +153,17 @@
     "date": "2026-05-14",
     "summary": "At enterprise scale, data documentation lives across PDFs, Word, Excel, and PowerPoint in multiple languages with embedded images and charts. I built a pipeline that consolidates 80 such files into structured documentation cross-referenced against the live Snowflake schema, with AI assumptions kept separate from verified facts and every claim traceable to its source.",
     "tags": [
+      "AI",
       "Python",
-      "OpenAI API",
-      "Document parsing",
-      "Multilingual",
-      "Translation",
-      "Computer vision",
-      "Snowflake",
-      "Snowflake API",
-      "Data governance",
-      "Data quality",
-      "Automation",
-      "AI-assisted development",
+      "LLMs",
       "Prompt engineering",
-      "LLM API chaining"
+      "Documentation",
+      "Metadata-driven pipelines",
+      "Snowflake",
+      "APIs",
+      "Data governance",
+      "AI-assisted development",
+      "Automation"
     ],
     "readTime": "7 min",
     "cover": null,
@@ -175,12 +176,9 @@
     "summary": "Thousands of SAS scripts. A clunky viewer. Weeks of permission tickets. Then a tiny recursive Python script that walked the tree once and put every file in front of every developer in VS Code.",
     "tags": [
       "Python",
-      "Recursion",
       "SAS",
-      "AI-assisted development",
-      "VS Code",
-      "Migration",
-      "Automation"
+      "Large-scale migrations",
+      "AI-assisted development"
     ],
     "readTime": "3 min",
     "cover": null,
@@ -192,18 +190,14 @@
     "date": "2026-04-12",
     "summary": "Four AI agents dropped into Minecraft with no instructions, no labels, and no pre-built knowledge. They learned to eat, developed personalities, and formed social dynamics. Stage 1 of a brainstem-up survival experiment, complete, with a clear lesson about the platform limits any further stages would need to push past.",
     "tags": [
+      "AI",
       "Reinforcement learning",
       "Neural networks",
-      "Python",
       "PyTorch",
-      "Minecraft",
-      "AI",
       "NumPy",
-      "Project Malmo",
-      "Policy gradient",
-      "Embeddings",
-      "Multi-agent systems",
-      "Emergent behavior"
+      "Python",
+      "Games",
+      "Machine learning"
     ],
     "readTime": "20 min",
     "cover": null,
@@ -215,14 +209,13 @@
     "date": "2026-04-12",
     "summary": "I built an AI recruitment tool that evaluated every application against the actual requirements and explained every ranking. Its one real-world result: an intern hire at Allianz that I sourced through it and introduced, because the company itself couldn't use the platform for GDPR reasons. Zero users, so I closed the company properly, KVK deregistration included. What it was, how it was built, and what I learned.",
     "tags": [
-      "AI-assisted development",
+      "AI",
       "Python",
-      "OpenAI API",
-      "Automation",
-      "B2B SaaS",
-      "Recruitment",
-      "Solo founder",
-      "Retrospective"
+      "Flask",
+      "PostgreSQL",
+      "JavaScript",
+      "LLMs",
+      "GCP"
     ],
     "readTime": "3 min",
     "cover": "neocru-dashboard.png",
@@ -235,12 +228,8 @@
     "summary": "I wrote a Python script that generates a full pyramid complex inside Minecraft: central pyramid, walls, moat, entrance corridor, and interior halls. The whole thing took a few hours. The Egyptians needed 20 years.",
     "tags": [
       "Python",
-      "Minecraft",
-      "Procedural generation",
-      "Creative coding",
-      "Automation",
-      "AI-assisted development",
-      "Project Malmo"
+      "Games",
+      "AI-assisted development"
     ],
     "readTime": "2 min",
     "cover": "pyramid-entrance-corridor.png",
@@ -254,15 +243,12 @@
     "tags": [
       "dbt",
       "Snowflake",
-      "Data validation",
-      "Parity testing",
       "SQL",
+      "Jinja",
+      "Data validation",
       "Data quality",
       "Automation",
-      "Metadata automation",
-      "Jinja",
-      "Migration",
-      "Data engineering"
+      "Large-scale migrations"
     ],
     "readTime": "6 min",
     "cover": null,
@@ -274,20 +260,19 @@
     "date": "2026-04-04",
     "summary": "We had hundreds of tables on both SAS and Snowflake with different column names, different content, and extra columns on both sides. I built a pipeline that reduced per-table matching from days to minutes.",
     "tags": [
-      "LLM API chaining",
+      "AI",
+      "LLMs",
+      "Prompt engineering",
+      "AI-assisted development",
+      "Python",
+      "SQL",
       "SAS",
       "Snowflake",
-      "Data validation",
-      "Python",
-      "Automation",
-      "AI-assisted development",
-      "Prompt engineering",
-      "OpenAI API",
-      "Parity testing",
-      "Migration",
       "Schema matching",
-      "SQL",
-      "Mainframe"
+      "Data validation",
+      "Data quality",
+      "Large-scale migrations",
+      "Automation"
     ],
     "readTime": "8 min",
     "cover": null,

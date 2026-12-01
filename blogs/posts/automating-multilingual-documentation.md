@@ -128,7 +128,3 @@ Excel is fine as a deliverable. It's not fine as a system. The moment a schema s
 ### I love JSON
 
 I underestimated how much I'd come to love JSON in this project. Every step writes JSON and reads JSON. When something looks wrong in the final Excel, I open one file and the answer is right there. When I wanted to rewire two steps, the only thing that mattered was that the JSON shape held. For a pipeline like this, JSON is the format that just keeps paying off: easy to write, easy to read, easy to debug.
-
----
-
-*Tags: Python · OpenAI API · Document parsing · Multilingual · Translation · Computer vision · Snowflake · Snowflake API · Data governance · Data quality · Automation · AI-assisted development · Prompt engineering · LLM API chaining · JSON · Excel*

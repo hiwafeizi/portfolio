@@ -27,15 +27,12 @@
   "keywords": [
     "dbt",
     "Snowflake",
-    "Data validation",
-    "Parity testing",
     "SQL",
+    "Jinja",
+    "Data validation",
     "Data quality",
     "Automation",
-    "Metadata automation",
-    "Jinja",
-    "Migration",
-    "Data engineering"
+    "Large-scale migrations"
   ],
   "url": "https://hiwafeizi.com/blog/dbt-migration-validation",
   "mainEntityOfPage": "https://hiwafeizi.com/blog/dbt-migration-validation"
@@ -109,7 +106,7 @@
     <a class="backlink" href="index.html">&#8592; All blogs</a>
     <h1>We Migrated 600+ Tables to dbt. Here's How I Made Sure Nothing Broke.</h1>
     <p class="meta">April 4, 2026 &middot; 6 min read &middot; by <a href="../index.html">Hiwa Feizi</a></p>
-    <div class="tags"><a href="index.html?tag=dbt">dbt</a><a href="index.html?tag=Snowflake">Snowflake</a><a href="index.html?tag=Data validation">Data validation</a><a href="index.html?tag=Parity testing">Parity testing</a><a href="index.html?tag=SQL">SQL</a><a href="index.html?tag=Data quality">Data quality</a><a href="index.html?tag=Automation">Automation</a><a href="index.html?tag=Metadata automation">Metadata automation</a><a href="index.html?tag=Jinja">Jinja</a><a href="index.html?tag=Migration">Migration</a><a href="index.html?tag=Data engineering">Data engineering</a></div>
+    <div class="tags"><a href="index.html?tag=dbt">dbt</a><a href="index.html?tag=Snowflake">Snowflake</a><a href="index.html?tag=SQL">SQL</a><a href="index.html?tag=Jinja">Jinja</a><a href="index.html?tag=Data validation">Data validation</a><a href="index.html?tag=Data quality">Data quality</a><a href="index.html?tag=Automation">Automation</a><a href="index.html?tag=Large-scale migrations">Large-scale migrations</a></div>
     <article>
 <h2>TL;DR</h2>
 <p>We were migrating 600+ production tables to dbt and needed to prove every single one produced the same data as the original code. I built a dbt macro that runs automatically at the end of every pipeline execution, compares migrated models against their originals by source, and tells you exactly which rows differ and where they came from. Debugging went from hours to minutes.</p>
@@ -165,8 +162,6 @@
 <h2>Since Then</h2>
 <p>I later reviewed another validation setup at the opposite end of the design space: four tables per validated table, five manual steps to run a validation, and failures reported as raw row dumps. It worked, and it became the most expensive part of that project.</p>
 <p>Seeing the anti-patterns from the outside sharpened this design into its successor, which the team now works with daily: two shared tables for the whole system, samples that show the exact mismatch instead of dumps, an LLM-drafted key book for the column mapping, and a ready-to-run query logged with every failure. The full breakdown of what to avoid and why: <a href="data-validation-antipatterns.html">How NOT to do automated data validation</a></p>
-<hr />
-<p><em>Tags: dbt · Snowflake · Data validation · Parity testing · SQL · Data quality · Automation · Metadata automation · Jinja · Migration · Data engineering</em></p>
     </article>
     <div class="foot">
       Written by Hiwa Feizi. <a href="index.html">All blogs</a> &middot; <a href="../index.html">Portfolio</a> &middot; <a href="/resume.json">CV as JSON</a>

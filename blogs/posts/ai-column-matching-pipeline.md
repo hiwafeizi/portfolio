@@ -164,7 +164,3 @@ A tool that always says "everything is fine" is useless. A tool that says "here'
 Most of the code was written with Claude. Not because I couldn't write it myself, but because the implementation speed let me iterate on the architecture faster. I could test an approach, see it fail, redesign, and rebuild in hours instead of days.
 
 This changed how I think about engineering. The bottleneck isn't writing code anymore. It's designing the right system. When implementation is fast, you can afford to experiment with the architecture. Try things, throw them away, try something else. That's a fundamentally different way of working.
-
----
-
-*Tags: LLM API chaining · SAS · Snowflake · Data validation · Python · Automation · AI-assisted development · Prompt engineering · OpenAI API · Parity testing · Migration · Schema matching · SQL · Mainframe*

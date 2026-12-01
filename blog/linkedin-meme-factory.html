@@ -25,16 +25,14 @@
     "url": "https://hiwafeizi.com/"
   },
   "keywords": [
+    "AI",
     "Python",
-    "Grok API",
-    "LLM API chaining",
+    "LLMs",
     "Prompt engineering",
-    "AI-assisted development",
-    "Automation",
+    "APIs",
     "PostgreSQL",
-    "GCP Cloud Functions",
-    "GCP Cloud Tasks",
-    "GCP Cloud Storage"
+    "GCP",
+    "Automation"
   ],
   "url": "https://hiwafeizi.com/blog/linkedin-meme-factory",
   "mainEntityOfPage": "https://hiwafeizi.com/blog/linkedin-meme-factory"
@@ -108,7 +106,7 @@
     <a class="backlink" href="index.html">&#8592; All blogs</a>
     <h1>200 Memes a Day, Hands-Off: A LinkedIn Content Pipeline</h1>
     <p class="meta">June 14, 2026 &middot; 11 min read &middot; by <a href="../index.html">Hiwa Feizi</a></p>
-    <div class="tags"><a href="index.html?tag=Python">Python</a><a href="index.html?tag=Grok API">Grok API</a><a href="index.html?tag=LLM API chaining">LLM API chaining</a><a href="index.html?tag=Prompt engineering">Prompt engineering</a><a href="index.html?tag=AI-assisted development">AI-assisted development</a><a href="index.html?tag=Automation">Automation</a><a href="index.html?tag=PostgreSQL">PostgreSQL</a><a href="index.html?tag=GCP Cloud Functions">GCP Cloud Functions</a><a href="index.html?tag=GCP Cloud Tasks">GCP Cloud Tasks</a><a href="index.html?tag=GCP Cloud Storage">GCP Cloud Storage</a></div>
+    <div class="tags"><a href="index.html?tag=AI">AI</a><a href="index.html?tag=Python">Python</a><a href="index.html?tag=LLMs">LLMs</a><a href="index.html?tag=Prompt engineering">Prompt engineering</a><a href="index.html?tag=APIs">APIs</a><a href="index.html?tag=PostgreSQL">PostgreSQL</a><a href="index.html?tag=GCP">GCP</a><a href="index.html?tag=Automation">Automation</a></div>
     <article>
 <p><strong>TL;DR.</strong> I built a Python pipeline that generates niche-specific meme content with Grok, validates each batch with a second LLM pass, renders 20 PIL meme templates, and posts to LinkedIn on a schedule via GCS and GCP Cloud Tasks. Two execution modes share the same codebase: eager (pre-render locally, then schedule) for one-off batches, and lazy (save only the JSON copy in Postgres, render inside a Cloud Function at post time) for production. Ran it on 3 LinkedIn business pages until LinkedIn capped me from creating more. Code is open at <a href="https://github.com/hiwafeizi/linkedin-meme-factory">linkedin-meme-factory</a>.</p>
 <hr />

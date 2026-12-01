@@ -17,7 +17,7 @@
         "Python",
         "SQL",
         "JavaScript",
-        "C++"
+        "C++ (basic)"
       ]
     },
     {
@@ -27,6 +27,7 @@
       "skills": [
         "dbt",
         "dbt Cloud",
+        "Jinja",
         "Snowflake",
         "Snowflake API",
         "SAS",
@@ -40,8 +41,9 @@
         "Data validation",
         "Parity testing",
         "Data quality",
-        "Metadata automation",
-        "Data lineage"
+        "Metadata-driven pipelines",
+        "Data lineage",
+        "Data observability"
       ]
     },
     {
@@ -56,8 +58,8 @@
         "GCP Cloud Tasks",
         "Azure",
         "Azure Blob Storage",
-        "CI/CD (GitHub Actions)",
-        "Containerization"
+        "CI/CD",
+        "Docker"
       ]
     },
     {
@@ -68,7 +70,8 @@
         "Flask",
         "API design",
         "Automation",
-        "Documentation"
+        "Documentation",
+        "Code review"
       ]
     },
     {
@@ -95,17 +98,7 @@
         "Reinforcement learning",
         "Simulation",
         "Data visualization",
-        "Model deployment",
         "Document parsing"
-      ]
-    },
-    {
-      "id": "working_style",
-      "label": "Working Style",
-      "description": "How I work with teams and on engineering decisions.",
-      "skills": [
-        "Code review",
-        "Cross-team coordination"
       ]
     }
   ],
@@ -126,7 +119,6 @@
                   "text": "Evaluated and accepted the work of a 10+ person external delivery team on the SAS-to-Snowflake migration: design review, acceptance criteria, and dbt code review; handled vendor-side escalations end to end. Drove validation and data-movement design changes the vendor adopted.",
                   "project": "SAS to Snowflake migration",
                   "skills": [
-                    "Cross-team coordination",
                     "Code review",
                     "Large-scale migrations",
                     "dbt",
@@ -139,9 +131,7 @@
                   "text": "Defined the source-loading strategy and co-designed new ingestion processes with IT for sources never loaded before, including mainframe extracts in packed-decimal format.",
                   "project": "SAS to Snowflake migration",
                   "skills": [
-                    "Data modeling",
                     "ETL pipelines",
-                    "Cross-team coordination",
                     "SAS",
                     "Snowflake",
                     "Mainframe PD binary"
@@ -151,11 +141,11 @@
                   "text": "Defined the SAS team's migration tasks and trained them on dbt/Snowflake as needed, enabling parity validation independently from the SAS side.",
                   "project": "SAS to Snowflake migration",
                   "skills": [
-                    "Cross-team coordination",
                     "dbt",
                     "Snowflake",
                     "SAS",
-                    "Parity testing"
+                    "Parity testing",
+                    "Large-scale migrations"
                   ]
                 },
                 {
@@ -167,7 +157,8 @@
                     "SAS",
                     "dbt",
                     "Automation",
-                    "Large-scale migrations"
+                    "Large-scale migrations",
+                    "AI-assisted development"
                   ]
                 }
               ]
@@ -193,7 +184,7 @@
                     "SQL",
                     "Python",
                     "Snowflake",
-                    "Metadata automation",
+                    "Metadata-driven pipelines",
                     "Large-scale migrations"
                   ]
                 },
@@ -205,7 +196,12 @@
                     "dbt",
                     "Data validation",
                     "Parity testing",
-                    "Data quality"
+                    "Data quality",
+                    "Jinja",
+                    "SQL",
+                    "Snowflake",
+                    "Automation",
+                    "Large-scale migrations"
                   ]
                 },
                 {
@@ -214,8 +210,8 @@
                   "skills": [
                     "SQL",
                     "Data quality",
-                    "Data validation",
-                    "Cross-team coordination"
+                    "dbt",
+                    "Snowflake"
                   ]
                 },
                 {
@@ -227,7 +223,10 @@
                     "Snowflake",
                     "Data lineage",
                     "Data quality",
-                    "Automation"
+                    "Automation",
+                    "Jinja",
+                    "Data observability",
+                    "SQL"
                   ]
                 },
                 {
@@ -236,9 +235,10 @@
                   "skills": [
                     "Python",
                     "dbt",
-                    "Automation",
-                    "Data quality",
-                    "Data lineage"
+                    "Data lineage",
+                    "Snowflake",
+                    "SQL",
+                    "Metadata-driven pipelines"
                   ],
                   "blog": "dbt-dead-model-cleanup.html"
                 },
@@ -248,7 +248,6 @@
                   "skills": [
                     "dbt",
                     "Data modeling",
-                    "Cross-team coordination",
                     "dbt Cloud"
                   ]
                 }
@@ -275,21 +274,27 @@
                     "Azure Blob Storage",
                     "Python",
                     "API design",
-                    "Data quality"
+                    "Data quality",
+                    "Azure"
                   ]
                 },
                 {
-                  "text": "Built an automated documentation system extracting raw-level metadata from multi-format, multi-language source files into table-based documentation in three languages.",
+                  "text": "Built an LLM pipeline that turned 80 PDF, Word, Excel and PowerPoint files in three languages into documentation for 70 tables, cross-referenced against the live Snowflake schema, with AI inferences kept apart from verified facts; the same code was reused for 700+ more tables.",
                   "project": "multi-language documentation automation",
                   "blog": "automating-multilingual-documentation",
                   "skills": [
                     "Document parsing",
-                    "Metadata automation",
+                    "Metadata-driven pipelines",
                     "Automation",
                     "Python",
                     "OpenAI API",
                     "Azure",
-                    "Documentation"
+                    "Documentation",
+                    "LLM API chaining",
+                    "Prompt engineering",
+                    "Snowflake",
+                    "Snowflake API",
+                    "NLP"
                   ]
                 },
                 {
@@ -309,8 +314,9 @@
                     "dbt",
                     "dbt Cloud",
                     "SQL",
-                    "CI/CD (GitHub Actions)",
-                    "Automation"
+                    "CI/CD",
+                    "Automation",
+                    "Jinja"
                   ]
                 }
               ]
@@ -331,7 +337,10 @@
                     "SAS",
                     "Snowflake",
                     "Data validation",
-                    "Parity testing"
+                    "Parity testing",
+                    "SQL",
+                    "Large-scale migrations",
+                    "Automation"
                   ]
                 },
                 {
@@ -345,7 +354,7 @@
                     "dbt",
                     "Snowflake",
                     "SQL",
-                    "Documentation"
+                    "ETL pipelines"
                   ]
                 },
                 {
@@ -372,7 +381,6 @@
                   "text": "Helped peer technical leads on other teams build their own agents on Allianz's internal AI platform and adopt the Snowflake-API automation patterns.",
                   "project": "cross-team enablement",
                   "skills": [
-                    "Cross-team coordination",
                     "AI-assisted development",
                     "Snowflake API"
                   ]
@@ -389,8 +397,7 @@
               "text": "Proposed and implemented a new processing architecture cutting end-to-end pipeline runtime ~99%: from ~1.5 days to minutes.",
               "project": "pipeline architecture redesign",
               "skills": [
-                "ETL pipelines",
-                "Data modeling"
+                "ETL pipelines"
               ]
             },
             {
@@ -412,15 +419,13 @@
               "skills": [
                 "Power BI",
                 "dbt Cloud",
-                "Metadata automation",
-                "Data quality"
+                "Data observability"
               ]
             },
             {
               "text": "Simplified the architecture by removing redundant processing steps, cutting compute cost and maintenance overhead.",
               "project": "pipeline optimization",
               "skills": [
-                "Data modeling",
                 "ETL pipelines"
               ]
             }
@@ -448,8 +453,7 @@
                 "Flask",
                 "PostgreSQL",
                 "API design",
-                "OpenAI API",
-                "Data modeling"
+                "OpenAI API"
               ]
             },
             {
@@ -459,16 +463,15 @@
                 "GCP Cloud Run",
                 "GCP Cloud Build",
                 "GCP Cloud Storage",
-                "Containerization"
+                "Docker",
+                "CI/CD"
               ]
             },
             {
               "text": "Killed it deliberately in Dec 2025 and shut the company down properly, KVK deregistration included. The full reasoning is in the post-mortem.",
               "project": "NeoCru wind-down",
               "blog": "neocru-is-dead",
-              "skills": [
-                "Documentation"
-              ]
+              "skills": []
             }
           ]
         }
@@ -491,7 +494,6 @@
                 "Flask",
                 "PostgreSQL",
                 "OpenAI API",
-                "API design",
                 "Automation"
               ]
             },
@@ -501,15 +503,16 @@
               "skills": [
                 "GCP Cloud Functions",
                 "GCP Cloud Tasks",
-                "Containerization",
-                "CI/CD (GitHub Actions)"
+                "Docker",
+                "CI/CD"
               ]
             },
             {
               "text": "Retired it after a year; its Cloud Tasks orchestration pattern became the direct ancestor of the Meme Factory pipeline's self-scheduling task loader.",
               "project": "LinkInLead wind-down",
               "skills": [
-                "Automation"
+                "Automation",
+                "GCP Cloud Tasks"
               ]
             }
           ]
@@ -547,7 +550,10 @@
             "Flask",
             "scikit-learn",
             "Data visualization",
-            "AI-assisted development"
+            "AI-assisted development",
+            "JavaScript",
+            "Claude Code",
+            "NumPy"
           ]
         }
       ]
@@ -570,7 +576,6 @@
           "text": "Rebuilt the game physics as a GPU-vectorized PyTorch simulator averaging 600 games per second on one consumer RTX 4060: the throughput behind all 29 experiments.",
           "skills": [
             "PyTorch",
-            "NumPy",
             "Simulation",
             "Python"
           ]
@@ -601,7 +606,6 @@
         {
           "text": "Shipped the whole system (nets, weights, geometry) as one self-contained Python file with embedded weights trimmed to fit CodinGame's submission limit.",
           "skills": [
-            "Model deployment",
             "NumPy",
             "Python"
           ]
@@ -637,7 +641,7 @@
           "text": "Ran it fully autonomously across 3 LinkedIn business pages for a pre-registered 100-day window, posting twice a day. Total Grok cost: $0.34. Engagement was effectively zero; the 10-niche fan-out the architecture was built for was blocked by LinkedIn's business-page limits. Wrote the post-mortem with full cost data anyway.",
           "skills": [
             "Automation",
-            "Documentation"
+            "Grok API"
           ]
         }
       ]
@@ -653,8 +657,7 @@
           "skills": [
             "Neural networks",
             "Python",
-            "NumPy",
-            "Feature engineering"
+            "NumPy"
           ]
         },
         {
@@ -669,8 +672,7 @@
         {
           "text": "Closed the project on evidence: profiled the Minecraft/Malmo substrate to a hard 4-agent, ~4,000 ticks/sec ceiling, quantified that further training was compute-starved, and stopped there.",
           "skills": [
-            "Python",
-            "Simulation"
+            "Python"
           ]
         }
       ]
@@ -724,13 +726,13 @@
           "skills": [
             "Transformers",
             "NLP",
-            "API design"
+            "Python"
           ]
         },
         {
           "text": "Battle-C: modular C++ game engine with AI opponent logic and real-time state tracking.",
           "skills": [
-            "C++"
+            "C++ (basic)"
           ]
         },
         {

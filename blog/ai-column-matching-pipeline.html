@@ -25,20 +25,19 @@
     "url": "https://hiwafeizi.com/"
   },
   "keywords": [
-    "LLM API chaining",
+    "AI",
+    "LLMs",
+    "Prompt engineering",
+    "AI-assisted development",
+    "Python",
+    "SQL",
     "SAS",
     "Snowflake",
-    "Data validation",
-    "Python",
-    "Automation",
-    "AI-assisted development",
-    "Prompt engineering",
-    "OpenAI API",
-    "Parity testing",
-    "Migration",
     "Schema matching",
-    "SQL",
-    "Mainframe"
+    "Data validation",
+    "Data quality",
+    "Large-scale migrations",
+    "Automation"
   ],
   "url": "https://hiwafeizi.com/blog/ai-column-matching-pipeline",
   "mainEntityOfPage": "https://hiwafeizi.com/blog/ai-column-matching-pipeline"
@@ -112,7 +111,7 @@
     <a class="backlink" href="index.html">&#8592; All blogs</a>
     <h1>How I Automated SAS-to-Snowflake Column Matching with AI</h1>
     <p class="meta">April 4, 2026 &middot; 8 min read &middot; by <a href="../index.html">Hiwa Feizi</a></p>
-    <div class="tags"><a href="index.html?tag=LLM API chaining">LLM API chaining</a><a href="index.html?tag=SAS">SAS</a><a href="index.html?tag=Snowflake">Snowflake</a><a href="index.html?tag=Data validation">Data validation</a><a href="index.html?tag=Python">Python</a><a href="index.html?tag=Automation">Automation</a><a href="index.html?tag=AI-assisted development">AI-assisted development</a><a href="index.html?tag=Prompt engineering">Prompt engineering</a><a href="index.html?tag=OpenAI API">OpenAI API</a><a href="index.html?tag=Parity testing">Parity testing</a><a href="index.html?tag=Migration">Migration</a><a href="index.html?tag=Schema matching">Schema matching</a><a href="index.html?tag=SQL">SQL</a><a href="index.html?tag=Mainframe">Mainframe</a></div>
+    <div class="tags"><a href="index.html?tag=AI">AI</a><a href="index.html?tag=LLMs">LLMs</a><a href="index.html?tag=Prompt engineering">Prompt engineering</a><a href="index.html?tag=AI-assisted development">AI-assisted development</a><a href="index.html?tag=Python">Python</a><a href="index.html?tag=SQL">SQL</a><a href="index.html?tag=SAS">SAS</a><a href="index.html?tag=Snowflake">Snowflake</a><a href="index.html?tag=Schema matching">Schema matching</a><a href="index.html?tag=Data validation">Data validation</a><a href="index.html?tag=Data quality">Data quality</a><a href="index.html?tag=Large-scale migrations">Large-scale migrations</a><a href="index.html?tag=Automation">Automation</a></div>
     <article>
 <h2>TL;DR</h2>
 <p>Hundreds of tables needed column level matching between SAS and Snowflake. Different names, different content, extra columns on both sides. Senior developers were spending over a day per table doing this manually. I built a pipeline that chains AI calls with deterministic data engineering to automate the whole process. Per table effort went from days to minutes. On average 93% of columns were matched per table, with the unmatched ones tracing back to data quality issues, not pipeline errors. Built in under two weeks, mostly with Claude.</p>
@@ -196,8 +195,6 @@ WHERE POLICY_NUMBER = 'NL-2019-44821'
 <h3>Build with AI, not around AI</h3>
 <p>Most of the code was written with Claude. Not because I couldn't write it myself, but because the implementation speed let me iterate on the architecture faster. I could test an approach, see it fail, redesign, and rebuild in hours instead of days.</p>
 <p>This changed how I think about engineering. The bottleneck isn't writing code anymore. It's designing the right system. When implementation is fast, you can afford to experiment with the architecture. Try things, throw them away, try something else. That's a fundamentally different way of working.</p>
-<hr />
-<p><em>Tags: LLM API chaining · SAS · Snowflake · Data validation · Python · Automation · AI-assisted development · Prompt engineering · OpenAI API · Parity testing · Migration · Schema matching · SQL · Mainframe</em></p>
     </article>
     <div class="foot">
       Written by Hiwa Feizi. <a href="index.html">All blogs</a> &middot; <a href="../index.html">Portfolio</a> &middot; <a href="/resume.json">CV as JSON</a>
