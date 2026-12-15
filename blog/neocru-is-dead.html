@@ -123,7 +123,18 @@
 <h2>How it worked</h2>
 <p>A company posts a job with requirements. Candidates apply with a CV and written answers. The system checks every application against every requirement and returns a ranked shortlist where each rank carries its reasoning: met, partially met, missing. It could also generate the job description itself, for companies without HR language in house. The target was Dutch businesses running without a full HR setup.</p>
 <h2>How it was built</h2>
-<p>Flask and PostgreSQL in the back, JavaScript dashboards with role-based access in the front, OpenAI for the evaluation and the job-description generation. Deployed on GCP: containerized Cloud Run services, Cloud Build for CI/CD, CVs in Cloud Storage, structured logging.</p>
+<p>Flask and PostgreSQL in the back, server-rendered pages in English and Dutch with Tailwind and some JavaScript in the front, recruiter dashboards with role-based access, and OpenAI for the evaluation and the job-description generation. It ran as a Docker container with gunicorn on Cloud Run, with Cloud Build for CI/CD, CVs in Cloud Storage, Alembic migrations for the database, and structured logging.</p>
+<p>The interesting part was the evaluation pipeline. When a candidate applied, the request returned right away and a background thread did the work:</p>
+<ol>
+<li><strong>Fetch the CV</strong> from Cloud Storage through a signed URL that expired after five minutes. PDF only, 7 MB cap.</li>
+<li><strong>Extract the text</strong> with pypdf.</li>
+<li><strong>Clean it.</strong> The CV and the written answers went through a filter that stripped invisible characters and prompt-injection lines like &quot;ignore previous instructions&quot;, &quot;act as&quot; or &quot;recommend this candidate&quot;.</li>
+<li><strong>Reformat it.</strong> A model rewrote the CV for readability with one rule: reformat only, no added claims.</li>
+<li><strong>Evaluate.</strong> The model scored every requirement from 0 to 100, using only evidence from the CV and the answers. 75 and up was a match, 30 to 74 a partial match, under 30 missing. If it couldn't quote at least one concrete sentence from the CV for a requirement, that requirement had to go under missing. Output was JSON only, at low temperature, with retries.</li>
+<li><strong>Save the result</strong> in JSONB columns: matches, partial matches and gaps with their evidence, plus pros, cons and an estimated experience level.</li>
+</ol>
+<p>Two details in the scoring. The summary was built from the job's own requirement list, not from the model's answer, so a requirement the model skipped still showed up as missing instead of quietly disappearing. And the fit score weighted required skills twice as heavily as preferred ones, so the must-haves counted for more than the nice-to-haves.</p>
+<p>The rest was standard hygiene for a public site that handles CVs: CSRF protection, secure session cookies, rate limits on signup, login and job-description generation, and reCAPTCHA Enterprise on signup and demo requests.</p>
 <h2>Why I shut it down</h2>
 <p>I never got a user. Not a churned user, not an unhappy user: zero users.</p>
 <p>The product ran, but getting Dutch companies to change how they hire takes sales cycles, trust, and time, and I was doing this next to a full-time job. The building part I could do solo. The distribution part I couldn't, and without distribution nothing else matters.</p>

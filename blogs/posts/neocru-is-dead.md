@@ -28,7 +28,20 @@ A company posts a job with requirements. Candidates apply with a CV and written 
 
 ## How it was built
 
-Flask and PostgreSQL in the back, JavaScript dashboards with role-based access in the front, OpenAI for the evaluation and the job-description generation. Deployed on GCP: containerized Cloud Run services, Cloud Build for CI/CD, CVs in Cloud Storage, structured logging.
+Flask and PostgreSQL in the back, server-rendered pages in English and Dutch with Tailwind and some JavaScript in the front, recruiter dashboards with role-based access, and OpenAI for the evaluation and the job-description generation. It ran as a Docker container with gunicorn on Cloud Run, with Cloud Build for CI/CD, CVs in Cloud Storage, Alembic migrations for the database, and structured logging.
+
+The interesting part was the evaluation pipeline. When a candidate applied, the request returned right away and a background thread did the work:
+
+1. **Fetch the CV** from Cloud Storage through a signed URL that expired after five minutes. PDF only, 7 MB cap.
+2. **Extract the text** with pypdf.
+3. **Clean it.** The CV and the written answers went through a filter that stripped invisible characters and prompt-injection lines like "ignore previous instructions", "act as" or "recommend this candidate".
+4. **Reformat it.** A model rewrote the CV for readability with one rule: reformat only, no added claims.
+5. **Evaluate.** The model scored every requirement from 0 to 100, using only evidence from the CV and the answers. 75 and up was a match, 30 to 74 a partial match, under 30 missing. If it couldn't quote at least one concrete sentence from the CV for a requirement, that requirement had to go under missing. Output was JSON only, at low temperature, with retries.
+6. **Save the result** in JSONB columns: matches, partial matches and gaps with their evidence, plus pros, cons and an estimated experience level.
+
+Two details in the scoring. The summary was built from the job's own requirement list, not from the model's answer, so a requirement the model skipped still showed up as missing instead of quietly disappearing. And the fit score weighted required skills twice as heavily as preferred ones, so the must-haves counted for more than the nice-to-haves.
+
+The rest was standard hygiene for a public site that handles CVs: CSRF protection, secure session cookies, rate limits on signup, login and job-description generation, and reCAPTCHA Enterprise on signup and demo requests.
 
 ## Why I shut it down
 
