@@ -279,7 +279,7 @@
                   ]
                 },
                 {
-                  "text": "Built an LLM pipeline that turned 80 PDF, Word, Excel and PowerPoint files in three languages into documentation for 70 tables, cross-referenced against the live Snowflake schema, with AI inferences kept apart from verified facts; the same code was reused for 700+ more tables.",
+                  "text": "Built an LLM pipeline that turned 80 PDF, Word, Excel and PowerPoint files in three languages into documentation for 70 tables, cross-referenced against the live Snowflake schema, with AI inferences kept apart from verified facts; the same code has since documented about 100 more tables.",
                   "project": "multi-language documentation automation",
                   "blog": "automating-multilingual-documentation",
                   "skills": [

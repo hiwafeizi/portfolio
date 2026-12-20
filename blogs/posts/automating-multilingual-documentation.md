@@ -6,7 +6,7 @@
 
 ## TL;DR
 
-At enterprise scale, data documentation lives across PDFs, Word documents, Excel files, and PowerPoints, in multiple languages, with embedded images and charts. Consolidating that into structured, queryable documentation that audit, business, data analysts, data scientists, and governance can all use is impractical manually at this scale. I built a pipeline that translates, parses, extracts charts, cross-references against the live Snowflake schema, and outputs Excel ready for our internal documentation platform, with AI assumptions clearly separated from verified facts and every claim traceable back to its source. Documentation produced for 70 tables from 80 source files. Same code now powering rollout across 700+ more source tables.
+At enterprise scale, data documentation lives across PDFs, Word documents, Excel files, and PowerPoints, in multiple languages, with embedded images and charts. Consolidating that into structured, queryable documentation that audit, business, data analysts, data scientists, and governance can all use is impractical manually at this scale. I built a pipeline that translates, parses, extracts charts, cross-references against the live Snowflake schema, and outputs Excel ready for our internal documentation platform, with AI assumptions clearly separated from verified facts and every claim traceable back to its source. Documentation produced for 70 tables from 80 source files. The same code has since documented about 100 more source tables and is on track to cover most of them.
 
 ---
 
@@ -111,7 +111,7 @@ Manual baseline (a person fluent in three languages, with Snowflake access, inte
 
 The whole thing was built end-to-end in about 10 days, with Copilot as the day-to-day implementation pair.
 
-More importantly: the same code now powers the rollout to 700+ additional source tables. The first 70 tables weren't the deliverable. They were the proof. The reusable pipeline is the deliverable.
+More importantly: the same code has since documented about 100 more source tables, and it is on track to cover most of them. The first 70 tables weren't the deliverable. They were the proof. The reusable pipeline is the deliverable.
 
 ## Governance still owns the final word
 
