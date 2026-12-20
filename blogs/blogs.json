@@ -1,5 +1,22 @@
 [
   {
+    "slug": "ai-productivity-vibe-coder",
+    "href": "ai-productivity-vibe-coder.html",
+    "title": "Why organizations fall short on AI productivity while some guy vibe codes a whole new programming language",
+    "date": "2026-12-20",
+    "summary": "AI made writing code faster, but everything around the code stayed at the old speed, so everything else got more expensive. Four reasons organizations fall short that I saw from both sides: undocumented knowledge, unclear goals, outdated testing and legacy reasoning. And why the solo vibe coder doesn't have any of them.",
+    "tags": [
+      "AI",
+      "AI-assisted development",
+      "Software engineering",
+      "Data engineering",
+      "Documentation",
+      "Testing"
+    ],
+    "readTime": "6 min",
+    "cover": null
+  },
+  {
     "slug": "liked-songs-by-feeling",
     "href": "liked-songs-by-feeling.html",
     "title": "I sorted 3,472 liked songs by how they feel",

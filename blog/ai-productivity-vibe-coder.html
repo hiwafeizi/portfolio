@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Why organizations fall short on AI productivity while some guy vibe codes a whole new programming language | Hiwa Feizi</title>
+<meta name="description" content="AI made writing code faster, but everything around the code stayed at the old speed. Four reasons I saw from both sides: undocumented knowledge, unclear goals, outdated testing and legacy reasoning.">
+<meta property="og:title" content="Why organizations fall short on AI productivity while some guy vibe codes a whole new programming language">
+<meta property="og:description" content="AI made writing code faster, but everything around the code stayed at the old speed. Four reasons I saw from both sides: undocumented knowledge, unclear goals, outdated testing and legacy reasoning.">
+<meta property="og:type" content="article">
+<link rel="icon" type="image/png" href="../favicon.png">
+<style>
+  :root{
+    --bg:#0b1020; --card:#141d38; --card2:#18234a;
+    --ink:#e8edff; --muted:#9aa7cc; --line:#26315c;
+    --accent:#5b9dff; --accent2:#7c7cff; --good:#3ddc97; --bad:#ff6b7d; --warn:#ffcf6b;
+    --mono:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:linear-gradient(180deg,#0b1020,#0a0e1c 60%);color:var(--ink);
+       font-family:var(--sans);line-height:1.6;font-size:17px}
+  @media(max-width:700px){body{font-size:15.5px}}
+  code,.mono{font-family:var(--mono)}
+  a{color:var(--accent)}
+
+  .shell{max-width:1080px;margin:0 auto}
+  .backlink{display:inline-block;font-size:13px;color:var(--muted);text-decoration:none;margin-bottom:20px}
+  .backlink:hover{color:var(--accent)}
+  main{padding:42px 44px 90px;min-width:0}
+  @media(max-width:900px){main{padding:28px 20px 70px}}
+
+  h1{font-size:clamp(23px,5.5vw,32px);margin:10px 0 6px;letter-spacing:-.4px}
+  .lede{color:var(--muted);font-size:16.5px;margin:0 0 20px;max-width:740px}
+  .tldr{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--warn);
+        border-radius:10px;padding:14px 18px;margin:0 0 32px;max-width:760px;font-size:15px}
+  .tldr .t{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--warn);
+        text-transform:uppercase;font-weight:700;margin-right:9px}
+
+  h2{font-size:23px;margin:44px 0 14px;padding-top:14px;border-top:1px solid var(--line);letter-spacing:-.2px}
+  h2:first-of-type{border-top:none;margin-top:0}
+  h3{font-size:16.5px;margin:26px 0 10px;color:var(--ink)}
+  p{margin:0 0 14px;max-width:760px}
+  ul,ol{margin:0 0 14px;padding-left:22px;max-width:760px}
+  li{margin-bottom:6px}
+  strong{color:#fff}
+
+  .callout{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);
+        border-radius:10px;padding:14px 18px;margin:16px 0;max-width:760px;font-size:15px}
+  .callout b{color:var(--ink)}
+
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin:0 0 20px;max-width:900px}
+  th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px;font-weight:700}
+  td.mono,code.mono{font-family:var(--mono);font-size:.95em;color:#a9c4ff}
+  tr:last-child td{border-bottom:none}
+
+  .foot{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+  @media(max-width:700px){h2{font-size:19px}table{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <main>
+    <a class="backlink" href="index.html">&#8592; All blogs</a>
+    <h1>Why organizations fall short on AI productivity while some guy vibe codes a whole new programming language</h1>
+    <p class="lede">
+      The easy answers are legacy code, the scale of the projects and quality (normally no
+      one uses the vibe coder's project and it stays useless code). I won't go into those.
+      I want to go into the deeper reasons I actually saw.
+    </p>
+    <p>
+      For context, I am on both sides. At work I build all-in with Claude inside a big
+      organization, and on the side I'm the random guy who vibe codes big projects alone
+      (like <a href="liked-songs-by-feeling.html">sorting my 3,472 liked songs by how they feel</a>).
+    </p>
+    <div class="tldr"><span class="t">TL;DR</span> AI made writing code faster, but
+      everything around the code stayed at the old speed. New tools on top of the old
+      setup. And when one part gets <strong>3x faster</strong>, everything else gets
+      <strong>3x more expensive</strong> in comparison.
+    </div>
+
+    <h2 id="knowledge">1. The guy(s) who know things (not documented)</h2>
+    <p>
+      We have domain experts who have been in their role for tens of years, and obviously
+      they have a hell of a lot of knowledge in their domain. If you want to know what,
+      when, why, how, by who, for who and for what reason, you need to talk to them and
+      learn.
+    </p>
+    <p>
+      In the old days this was kind of accepted. New people spent months getting on
+      track, and of course when you worked in their domain you'd better consult them. But
+      this was time consuming and not efficient even back then. And who has the time for
+      the boring task of documentation?
+    </p>
+    <p>
+      There's also a reason it doesn't happen on its own: for the domain expert, being the
+      only one who knows is their edge. Document everything and they lose it.
+    </p>
+    <p>There are 2 fixes, and you need both:</p>
+    <ul>
+      <li><strong>Developer side (easy fix):</strong> developers need to learn to read
+        legacy code without anyone's help. I think this is a skill issue. Developers
+        should be able to get thrown at unknown code and find their way from the code
+        itself.</li>
+      <li><strong>Organization side (hard fix):</strong> document all the important info.
+        This happens in new projects (which can be costly, and that's back to why projects
+        aren't fast). The developers who went through the code will have questions, and
+        for those questions there will be meetings. The important thing is not to leave
+        the info in the meeting but to document it. AI meeting summaries can help, but
+        proper documentation should happen afterwards.</li>
+    </ul>
+    <p>
+      It is time consuming, but the first projects need to pay the cost for the future
+      ones, so no more meetings are needed.
+    </p>
+    <p>
+      When I had to document our tables, I had some documentation files, but they were
+      not that good. So I built a pipeline that read 80 files in three languages plus the
+      data itself, and wrote documentation for 70 tables. The code has since documented
+      about 100 more, and it's on track for most of our tables:
+      <a href="automating-multilingual-documentation.html">No Docs, Just Data</a>. But to be
+      honest, even with the docs and the data, you still need business knowledge. The
+      pipeline gets you most of the way; the last part still comes from the people who
+      know.
+    </p>
+
+    <h2 id="clarity">2. Unclear reasons, requirements and final goal</h2>
+    <p>
+      You don't have much room for uncertainty anymore. With AI, a developer's output can
+      be 10x or even 100x in some cases, but let's say the expectations are 3x. So:
+    </p>
+    <ul>
+      <li>a 1 hour meeting now costs 3 hours of output</li>
+      <li>changing your mind after 2 weeks of work throws away 6 weeks of old-speed work</li>
+      <li>any unclarity left waiting for the next meeting does 3x the damage</li>
+    </ul>
+    <p>
+      I think this is mainly on the management and direction side. Architecture,
+      requirements and goal definition should move to right before the project starts.
+      Things should be crystal clear if you want to avoid wasted hours of work, meetings
+      and redesigning later.
+    </p>
+    <p>
+      I can't say you can define everything; sometimes the whole purpose is a POC. But even
+      for a POC you should have a clear idea: what do you want, why do you want it, and all
+      the questions needed to avoid wasted hours.
+    </p>
+    <p>
+      All of this points to more focus on architecture and being sure about what you
+      actually want. A general architecture won't cut it: most parts can go wrong while
+      still following what was asked for. The design should go from high to low level on
+      how things get done. Same for requirements: document everything with whoever accepts
+      the project, so there are no surprises in month 3.
+    </p>
+    <p>
+      I still think it is really hard to plan everything up front. But fast feedback, and
+      involving the approver and the architect from the very beginning, keeps you from
+      wasting more time in the wrong direction.
+    </p>
+
+    <h2 id="testing">3. Loose and outdated testing and validation</h2>
+    <p>
+      Developers write their own tests like in the old days, checking results manually one
+      by one like when they were coding at 1/10x. Reviewers either go through the whole
+      code and spend lots of time on it, or don't go through it at all, and the issues show
+      up weeks after deployment.
+    </p>
+    <p>
+      First of all, testing your own work right after coding it is not a good approach.
+      You are kind of blind to its issues, and you want to get it done.
+    </p>
+    <p>
+      The fix: tests should be automated at scale, away from the developer's bias and the
+      repeated work. For data validation especially, automation is much easier, so
+      developers just need one command to test. In
+      <a href="data-validation-antipatterns.html">How NOT to do automated data validation</a>
+      I go through the issues and the design you should take instead. I wrote it after
+      some time reflecting on my own design and others'. And here is how we migrated 600+
+      tables without breaking anything:
+      <a href="dbt-migration-validation.html">We Migrated 600+ Tables to dbt</a>.
+    </p>
+    <p>
+      On top of that, the old days are over: requirements defined up front can be checked
+      with AI, and they can even be part of the skills developers use to write the code.
+    </p>
+
+    <h2 id="legacy">4. Legacy bugs, mismatches and outdated reasoning</h2>
+    <p>
+      Not the legacy code itself, but the reasoning behind it that nobody remembers. This
+      one is harder to solve and more time consuming. People are using legacy code and
+      data, and you can't fix them right away; discussions are needed to change things for
+      the better.
+    </p>
+    <p>
+      There can be models used by no one, and you can't tell if someone somewhere somehow
+      is using that code or data (close to the domain knowledge issue). Or the legacy code
+      defines the exact same data with 3 different logics, and all 3 have users. Honestly,
+      not an easy problem.
+    </p>
+    <p>
+      At Allianz I found a transaction KPI that counted the same payment in every reporting
+      month instead of once. The code ran fine. The definition was wrong, and fixing it
+      meant walking the source system's developer through it.
+    </p>
+    <p>
+      Most of this has no fast solution; it's mainly boring, slow work. The best you can do
+      is proper documentation, cleaning up the code base, questioning every piece of code
+      and getting rid of what is not needed. That means proper deletes:
+      <a href="dbt-dead-model-cleanup.html">5,000 tables gone, and nobody noticed</a> and
+      <a href="dbt-updated-but-unused.html">Updated daily, used by no one</a>.
+    </p>
+    <p>
+      Unifying the definitions and removing redundancy are part of the job, but they're not
+      fast tasks AI can solve. They need discussion (AI can speed up the analysis part,
+      though).
+    </p>
+
+    <h2 id="vibe">So why is the vibe coder faster?</h2>
+    <p>
+      Because he is the domain expert, the one setting the requirements, the tester and
+      the only user, all in one head. No meeting to wait for, no expert to ask, no approver
+      to surprise in month 3. Organizations split those roles across people, and AI only
+      sped up the typing.
+    </p>
+
+    <div class="foot">
+      Written from both sides: building with AI inside a large data migration, and building
+      side projects alone. Related posts:
+      <a href="automating-multilingual-documentation.html">No Docs, Just Data</a>,
+      <a href="data-validation-antipatterns.html">How NOT to do automated data validation</a>,
+      <a href="dbt-dead-model-cleanup.html">5,000 tables gone, and nobody noticed</a>
+    </div>
+  </main>
+</div>
+</body>
+</html>
