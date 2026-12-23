@@ -332,6 +332,7 @@ def build_homepage(resume):
     text = path.read_text(encoding="utf-8")
     i = " " * 16
     text = fill(text, "name", esc(resume["name"]))
+    text = fill(text, "title", esc(resume.get("title", "")))
     text = fill(text, "location", esc(resume.get("location", "")))
     text = fill(text, "email", esc(resume.get("email", "")))
     text = fill(text, "summary", resume.get("summary", ""))  # trusted HTML, same as app.js

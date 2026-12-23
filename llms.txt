@@ -2,7 +2,7 @@
 
 > Data engineer at Allianz. Built validation, freshness and cleanup tooling on dbt and Snowflake, and an AI column matcher that became the team standard.
 
-Data Engineer, Dordrecht, Netherlands.
+Data/AI Engineer, Dordrecht, Netherlands.
 
 - Machine-readable CV: https://hiwafeizi.com/resume.json
 - Portfolio: https://hiwafeizi.com/

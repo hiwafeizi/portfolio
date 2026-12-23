@@ -175,6 +175,13 @@ section {
     margin-bottom: 1rem;
 }
 
+.hero-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--ocean);
+    margin: -0.6rem 0 1rem;
+}
+
 .hero-links {
     display: flex;
     flex-wrap: wrap;

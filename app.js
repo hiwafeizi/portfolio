@@ -309,8 +309,9 @@ const loadResume = async () => {
 
     const data = await response.json();
 
-    document.title = data.name || "Hiwa Feizi";
+    document.title = data.title ? `${data.name} · ${data.title}` : (data.name || "Hiwa Feizi");
     setText("hero-name", data.name);
+    setText("hero-title", data.title);
     setText("hero-location", data.location);
     setText("hero-email", data.email);
     const summaryEl = document.getElementById("summary-text");

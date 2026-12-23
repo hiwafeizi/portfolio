@@ -1,13 +1,13 @@
 {
   "name": "Hiwa Feizi",
-  "title": "Data Engineer",
+  "title": "Data/AI Engineer",
   "location": "Dordrecht, Netherlands",
   "email": "hiwafeiziii@gmail.com",
   "links": {
     "linkedin": "https://www.linkedin.com/in/hiwa-feizi-a9a620167/",
     "github": "https://github.com/hiwafeizi"
   },
-  "summary": "I like building things. Bots, pipelines, whatever looks fun or annoying enough to automate. Here are a few of them; each one links to the full story in my blogs.\n\nAt Allianz I did that with data: a <a href=\"blog/dbt-upstream-freshness.html\">freshness check</a> that tells you if your data actually arrived, <a href=\"blog/data-validation-antipatterns.html\">validation that runs itself</a>, <a href=\"blog/dbt-dead-model-cleanup.html\">cleanup tooling</a> that found 5,000 tables nobody needed, and <a href=\"blog/how-to-automate-your-job.html\">AI workflows</a> that turned 8-hour tasks into minutes.\n\nOff work, same thing:\n<a href=\"blog/mad-pod-racing.html\">AI racing bot</a>: taught it to race and block, world top 0.2%.\n<a href=\"blog/neocru-is-dead.html\">NeoCru</a>: recruitment platform, built it, shut it down properly.\n<a href=\"blog/linkedin-meme-factory.html\">Meme Factory</a>: LinkedIn memes on autopilot, 100 days for $0.34.\n<a href=\"blog/half-stupid-minecraft-agents.html\">Half Stupid</a>: Minecraft agents figuring out how to not die.",
+  "summary": "I like building things. Bots, pipelines, whatever looks fun or annoying enough to automate. Here are a few of them; each one links to the full story on my blog.\n\nAt Allianz I did that with data: a <a href=\"blog/dbt-upstream-freshness.html\">freshness check</a> that tells you if your data actually arrived, <a href=\"blog/data-validation-antipatterns.html\">validation that runs itself</a>, <a href=\"blog/dbt-dead-model-cleanup.html\">cleanup tooling</a> that found 5,000 tables nobody needed, and <a href=\"blog/how-to-automate-your-job.html\">AI workflows</a> that turned 8-hour tasks into minutes.\n\nOff work, same thing:\n<a href=\"blog/mad-pod-racing.html\">AI racing bot</a>: taught it to race and block, world top 0.2%.\n<a href=\"blog/neocru-is-dead.html\">NeoCru</a>: recruitment platform, built it, shut it down properly.\n<a href=\"blog/linkedin-meme-factory.html\">Meme Factory</a>: LinkedIn memes on autopilot, 100 days for $0.34.\n<a href=\"blog/half-stupid-minecraft-agents.html\">Half Stupid</a>: Minecraft agents figuring out how to not die.",
   "domains": [
     {
       "id": "languages",
@@ -34,7 +34,6 @@
         "PostgreSQL",
         "Oracle SQL",
         "Power BI",
-        "Mainframe PD binary",
         "ETL pipelines",
         "Data modeling",
         "Large-scale migrations",
@@ -68,10 +67,7 @@
       "description": "Frameworks, internal tooling, and engineering practices.",
       "skills": [
         "Flask",
-        "API design",
-        "Automation",
-        "Documentation",
-        "Code review"
+        "API design"
       ]
     },
     {
@@ -82,6 +78,7 @@
         "OpenAI API",
         "Grok API",
         "Claude Code",
+        "LLMs",
         "Transformers",
         "PyTorch",
         "scikit-learn",
@@ -113,52 +110,138 @@
           "timeframe": "Jul 2025 - Present",
           "groups": [
             {
-              "heading": "SAS-to-Snowflake migration",
+              "heading": "Engineering & automation",
               "bullets": [
                 {
-                  "text": "Evaluated and accepted the work of a 10+ person external delivery team on the SAS-to-Snowflake migration: design review, acceptance criteria, and dbt code review; handled vendor-side escalations end to end. Drove validation and data-movement design changes the vendor adopted.",
-                  "project": "SAS to Snowflake migration",
-                  "skills": [
-                    "Code review",
-                    "Large-scale migrations",
-                    "dbt",
-                    "SAS",
-                    "Snowflake",
-                    "Data validation"
-                  ]
-                },
-                {
-                  "text": "Defined the source-loading strategy and co-designed new ingestion processes with IT for sources never loaded before, including mainframe extracts in packed-decimal format.",
-                  "project": "SAS to Snowflake migration",
-                  "skills": [
-                    "ETL pipelines",
-                    "SAS",
-                    "Snowflake",
-                    "Mainframe PD binary"
-                  ]
-                },
-                {
-                  "text": "Defined the SAS team's migration tasks and trained them on dbt/Snowflake as needed, enabling parity validation independently from the SAS side.",
-                  "project": "SAS to Snowflake migration",
-                  "skills": [
-                    "dbt",
-                    "Snowflake",
-                    "SAS",
-                    "Parity testing",
-                    "Large-scale migrations"
-                  ]
-                },
-                {
-                  "text": "Crawled the SAS server to extract transformation logic from 1,000+ legacy files, cataloguing reusable code that accelerated conversion of legacy pipelines to dbt.",
-                  "project": "SAS to Snowflake migration",
-                  "blog": "recursive-function-unblocked-allianz-developers",
+                  "text": "Built a generic Python parser for the mainframe PD binary format after spotting silent data loss in the prior CSV ingestion: binary in, CSV out, batched and logged, with per-table config in version-controlled JSON so changes ship through PRs instead of IT tickets.",
+                  "project": "PD binary parser",
                   "skills": [
                     "Python",
-                    "SAS",
-                    "dbt",
+                    "Mainframe PD binary",
+                    "ETL pipelines",
+                    "Data quality",
+                    "Automation"
+                  ]
+                },
+                {
+                  "text": "Built an API over Azure Blob Storage that streams and analyzes 20+ GB files in place, turning cross-table data-quality reports into a seconds-long operation and pushing fixes upstream to the source.",
+                  "project": "Azure Blob streaming API",
+                  "skills": [
+                    "Azure Blob Storage",
+                    "Python",
+                    "API design",
+                    "Data quality",
+                    "Azure"
+                  ]
+                },
+                {
+                  "text": "Built an LLM pipeline that turned 80 PDF, Word, Excel and PowerPoint files in three languages into documentation for 70 tables, cross-referenced against the live Snowflake schema, with AI inferences kept apart from verified facts; the same code has since documented about 100 more tables.",
+                  "project": "multi-language documentation automation",
+                  "blog": "automating-multilingual-documentation",
+                  "skills": [
+                    "Document parsing",
+                    "Metadata-driven pipelines",
                     "Automation",
+                    "Python",
+                    "OpenAI API",
+                    "Azure",
+                    "Documentation",
+                    "LLM API chaining",
+                    "Prompt engineering",
+                    "Snowflake",
+                    "Snowflake API",
+                    "NLP",
+                    "LLMs"
+                  ]
+                },
+                {
+                  "text": "Automated recurring platform work against the Snowflake API: zero-copy clones per source schema, parallel test and data extraction, and threaded processing with structured logging.",
+                  "project": "Snowflake API automation",
+                  "skills": [
+                    "Snowflake API",
+                    "Snowflake",
+                    "Python",
+                    "Automation"
+                  ]
+                },
+                {
+                  "text": "Co-designed the team's reusable dbt macro library for table and view generation, and operated dbt Cloud as the orchestration layer: scheduled jobs, CI/CD, and production deployments.",
+                  "project": "dbt Cloud operations",
+                  "skills": [
+                    "dbt",
+                    "dbt Cloud",
+                    "SQL",
+                    "CI/CD",
+                    "Automation",
+                    "Jinja"
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "AI enablement across the Data Office",
+              "bullets": [
+                {
+                  "text": "Built an AI-driven SAS↔Snowflake column-matching pipeline chaining LLM calls with live connections to both systems, sampling row-level values and validating matches programmatically, reaching 93% average accuracy; it became the team's standard for validating the migration and reviewing dbt developers' PRs.",
+                  "project": "AI column matching pipeline",
+                  "blog": "ai-column-matching-pipeline",
+                  "skills": [
+                    "LLM API chaining",
+                    "Prompt engineering",
+                    "AI-assisted development",
+                    "OpenAI API",
+                    "Python",
+                    "SAS",
+                    "Snowflake",
+                    "Data validation",
+                    "Parity testing",
+                    "SQL",
                     "Large-scale migrations",
-                    "AI-assisted development"
+                    "Automation",
+                    "LLMs"
+                  ]
+                },
+                {
+                  "text": "Built a context-locked AI workflow for onboarding new sources: cut tasks estimated at 8 hours to 5 minutes of AI work plus 5 to 55 minutes of validation, with predefined deliverables identical run to run, debuggable by engineers with no prior pipeline knowledge.",
+                  "project": "AI source onboarding automation",
+                  "blog": "how-to-automate-your-job",
+                  "skills": [
+                    "AI-assisted development",
+                    "Prompt engineering",
+                    "Automation",
+                    "dbt",
+                    "Snowflake",
+                    "SQL",
+                    "ETL pipelines",
+                    "LLMs"
+                  ]
+                },
+                {
+                  "text": "Initiated the Data Office's shared Claude skills in its main repo: a skill that guided developers in creating new skills from instructions and templates, plus skills for Snowflake, Confluence, the team's way of working and a project level example; gathered feedback from developers, governance and the architect to extend it with repo knowledge and the target architecture.",
+                  "project": "shared Claude skills",
+                  "skills": [
+                    "Claude Code",
+                    "AI-assisted development",
+                    "Prompt engineering",
+                    "Documentation",
+                    "Snowflake"
+                  ]
+                },
+                {
+                  "text": "Brought Claude Code into the Data Office: wrote the guide new users started from, ran a hands on session for the data analysts, and built a Confluence read and write skill for agents.",
+                  "project": "AI tooling adoption",
+                  "skills": [
+                    "Claude Code",
+                    "AI-assisted development",
+                    "Documentation"
+                  ]
+                },
+                {
+                  "text": "Helped peer technical leads on other teams build their own agents on Allianz's internal AI platform and adopt the Snowflake-API automation patterns.",
+                  "project": "cross-team enablement",
+                  "skills": [
+                    "AI-assisted development",
+                    "Snowflake API"
                   ]
                 }
               ]
@@ -254,135 +337,52 @@
               ]
             },
             {
-              "heading": "Engineering & automation",
+              "heading": "SAS-to-Snowflake migration",
               "bullets": [
                 {
-                  "text": "Built a generic Python parser for the mainframe PD binary format after spotting silent data loss in the prior CSV ingestion: binary in, CSV out, batched and logged, with per-table config in version-controlled JSON so changes ship through PRs instead of IT tickets.",
-                  "project": "PD binary parser",
+                  "text": "Evaluated and accepted the work of a 10+ person external delivery team on the SAS-to-Snowflake migration: design review, acceptance criteria, and dbt code review; handled vendor-side escalations end to end. Drove validation and data-movement design changes the vendor adopted.",
+                  "project": "SAS to Snowflake migration",
                   "skills": [
-                    "Python",
-                    "Mainframe PD binary",
-                    "ETL pipelines",
-                    "Data quality",
-                    "Automation"
-                  ]
-                },
-                {
-                  "text": "Built an API over Azure Blob Storage that streams and analyzes 20+ GB files in place, turning cross-table data-quality reports into a seconds-long operation and pushing fixes upstream to the source.",
-                  "project": "Azure Blob streaming API",
-                  "skills": [
-                    "Azure Blob Storage",
-                    "Python",
-                    "API design",
-                    "Data quality",
-                    "Azure"
-                  ]
-                },
-                {
-                  "text": "Built an LLM pipeline that turned 80 PDF, Word, Excel and PowerPoint files in three languages into documentation for 70 tables, cross-referenced against the live Snowflake schema, with AI inferences kept apart from verified facts; the same code has since documented about 100 more tables.",
-                  "project": "multi-language documentation automation",
-                  "blog": "automating-multilingual-documentation",
-                  "skills": [
-                    "Document parsing",
-                    "Metadata-driven pipelines",
-                    "Automation",
-                    "Python",
-                    "OpenAI API",
-                    "Azure",
-                    "Documentation",
-                    "LLM API chaining",
-                    "Prompt engineering",
-                    "Snowflake",
-                    "Snowflake API",
-                    "NLP"
-                  ]
-                },
-                {
-                  "text": "Automated recurring platform work against the Snowflake API: zero-copy clones per source schema, parallel test and data extraction, and threaded processing with structured logging.",
-                  "project": "Snowflake API automation",
-                  "skills": [
-                    "Snowflake API",
-                    "Snowflake",
-                    "Python",
-                    "Automation"
-                  ]
-                },
-                {
-                  "text": "Co-designed the team's reusable dbt macro library for table and view generation, and operated dbt Cloud as the orchestration layer: scheduled jobs, CI/CD, and production deployments.",
-                  "project": "dbt Cloud operations",
-                  "skills": [
+                    "Code review",
+                    "Large-scale migrations",
                     "dbt",
-                    "dbt Cloud",
-                    "SQL",
-                    "CI/CD",
-                    "Automation",
-                    "Jinja"
-                  ]
-                }
-              ]
-            },
-            {
-              "heading": "AI enablement across the Data Office",
-              "bullets": [
-                {
-                  "text": "Built an AI-driven SAS↔Snowflake column-matching pipeline chaining LLM calls with live connections to both systems, sampling row-level values and validating matches programmatically, reaching 93% average accuracy; it became the team's standard for validating the migration and reviewing dbt developers' PRs.",
-                  "project": "AI column matching pipeline",
-                  "blog": "ai-column-matching-pipeline",
-                  "skills": [
-                    "LLM API chaining",
-                    "Prompt engineering",
-                    "AI-assisted development",
-                    "OpenAI API",
-                    "Python",
                     "SAS",
                     "Snowflake",
-                    "Data validation",
-                    "Parity testing",
-                    "SQL",
-                    "Large-scale migrations",
-                    "Automation"
+                    "Data validation"
                   ]
                 },
                 {
-                  "text": "Built a context-locked AI workflow for onboarding new sources: cut tasks estimated at 8 hours to 5 minutes of AI work plus 5 to 55 minutes of validation, with predefined deliverables identical run to run, debuggable by engineers with no prior pipeline knowledge.",
-                  "project": "AI source onboarding automation",
-                  "blog": "how-to-automate-your-job",
+                  "text": "Defined the source-loading strategy and co-designed new ingestion processes with IT for sources never loaded before, including mainframe extracts in packed-decimal format.",
+                  "project": "SAS to Snowflake migration",
                   "skills": [
-                    "AI-assisted development",
-                    "Prompt engineering",
-                    "Automation",
+                    "ETL pipelines",
+                    "SAS",
+                    "Snowflake",
+                    "Mainframe PD binary"
+                  ]
+                },
+                {
+                  "text": "Defined the SAS team's migration tasks and trained them on dbt/Snowflake as needed, enabling parity validation independently from the SAS side.",
+                  "project": "SAS to Snowflake migration",
+                  "skills": [
                     "dbt",
                     "Snowflake",
-                    "SQL",
-                    "ETL pipelines"
+                    "SAS",
+                    "Parity testing",
+                    "Large-scale migrations"
                   ]
                 },
                 {
-                  "text": "Initiated the Data Office's shared Claude skills in its main repo: a skill that guided developers in creating new skills from instructions and templates, plus skills for Snowflake, Confluence, the team's way of working and a project level example; gathered feedback from developers, governance and the architect to extend it with repo knowledge and the target architecture.",
-                  "project": "shared Claude skills",
+                  "text": "Crawled the SAS server to extract transformation logic from 1,000+ legacy files, cataloguing reusable code that accelerated conversion of legacy pipelines to dbt.",
+                  "project": "SAS to Snowflake migration",
+                  "blog": "recursive-function-unblocked-allianz-developers",
                   "skills": [
-                    "Claude Code",
-                    "AI-assisted development",
-                    "Prompt engineering",
-                    "Documentation",
-                    "Snowflake"
-                  ]
-                },
-                {
-                  "text": "Brought Claude Code into the Data Office: wrote the guide new users started from, ran a hands on session for the data analysts, and built a Confluence read and write skill for agents.",
-                  "project": "AI tooling adoption",
-                  "skills": [
-                    "Claude Code",
-                    "AI-assisted development",
-                    "Documentation"
-                  ]
-                },
-                {
-                  "text": "Helped peer technical leads on other teams build their own agents on Allianz's internal AI platform and adopt the Snowflake-API automation patterns.",
-                  "project": "cross-team enablement",
-                  "skills": [
-                    "AI-assisted development",
-                    "Snowflake API"
+                    "Python",
+                    "SAS",
+                    "dbt",
+                    "Automation",
+                    "Large-scale migrations",
+                    "AI-assisted development"
                   ]
                 }
               ]
@@ -421,13 +421,6 @@
                 "dbt Cloud",
                 "Data observability"
               ]
-            },
-            {
-              "text": "Simplified the architecture by removing redundant processing steps, cutting compute cost and maintenance overhead.",
-              "project": "pipeline optimization",
-              "skills": [
-                "ETL pipelines"
-              ]
             }
           ]
         }
@@ -457,7 +450,7 @@
               ]
             },
             {
-              "text": "Ran it as a production system on GCP: containerized Cloud Run services, Cloud Build CI/CD, Cloud Storage for applicant resumes, and structured logging, the same deploy discipline I'd expect at work, applied to my own product.",
+              "text": "Ran it as a production system on GCP: containerized Cloud Run services, Cloud Build CI/CD, Cloud Storage for applicant resumes, and structured logging.",
               "project": "NeoCru deployment",
               "skills": [
                 "GCP Cloud Run",
@@ -527,7 +520,7 @@
       "timeframe": "2022 - 2025"
     },
     {
-      "degree": "B.Sc. Engineering Science",
+      "degree": "Engineering Science (transferred to Tilburg)",
       "institution": "Tehran University, Iran",
       "timeframe": "2020 - 2022"
     },
@@ -624,7 +617,8 @@
             "Grok API",
             "LLM API chaining",
             "Prompt engineering",
-            "Automation"
+            "Automation",
+            "LLMs"
           ]
         },
         {
