@@ -503,3 +503,24 @@ const initSkillsToast = () => {
 };
 
 initSkillsToast();
+
+// Film under the summary: loaded only when it is about to be seen, starts on its own play button.
+(() => {
+    const box = document.getElementById("film");
+    if (!box) return;
+    const load = () => {
+        const frame = document.createElement("iframe");
+        frame.src = "story/";
+        frame.title = "How I got here: a 2 minute film";
+        frame.allow = "fullscreen";
+        box.replaceChildren(frame);
+    };
+    if (!("IntersectionObserver" in window)) return load();
+    const seen = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+            seen.disconnect();
+            load();
+        }
+    }, { rootMargin: "300px" });
+    seen.observe(box);
+})();

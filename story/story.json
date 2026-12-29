@@ -1,0 +1,826 @@
+{
+ "title": "Everything that got me here",
+ "who": "Hiwa Feizi, Data Engineer at Allianz",
+ "start": "2014-09-01",
+ "end": "2026-12-28",
+ "places": {
+  "kamyaran": "Kamyaran",
+  "sanandaj": "Sanandaj",
+  "mashhad": "Mashhad",
+  "tehran": "Tehran",
+  "dordrecht": "Dordrecht",
+  "tilburg": "Tilburg",
+  "rotterdam": "Rotterdam"
+ },
+ "approx_until": "2022-08-01",
+ "home": [
+  [
+   "2014-09-01",
+   "kamyaran"
+  ],
+  [
+   "2017-09-01",
+   "sanandaj"
+  ],
+  [
+   "2022-03-15",
+   "tehran"
+  ],
+  [
+   "2022-08-05",
+   "dordrecht"
+  ]
+ ],
+ "away": [
+  [
+   "study",
+   "2014-09-01",
+   "2017-06-20",
+   "kamyaran",
+   false
+  ],
+  [
+   "study",
+   "2017-09-01",
+   "2020-07-07",
+   "sanandaj",
+   false
+  ],
+  [
+   "study",
+   "2020-10-01",
+   "2021-07-08",
+   "tehran",
+   true
+  ],
+  [
+   "study",
+   "2022-03-15",
+   "2022-06-20",
+   "tehran",
+   false
+  ],
+  [
+   "study",
+   "2022-09-01",
+   "2025-07-01",
+   "tilburg",
+   false
+  ],
+  [
+   "work",
+   "2025-02-01",
+   "2026-12-28",
+   "rotterdam",
+   false
+  ]
+ ],
+ "tasks": [
+  {
+   "name": "Middle school",
+   "weeks": 105,
+   "parts": [
+    [
+     "2014-09-15",
+     "2017-03-20",
+     7.5
+    ]
+   ]
+  },
+  {
+   "name": "Robotics",
+   "parts": [
+    [
+     "2014-09-15",
+     "2015-09-14",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "NODET entrance exam",
+   "parts": [
+    [
+     "2017-03-20",
+     "2017-06-20",
+     60
+    ]
+   ]
+  },
+  {
+   "name": "NODET, study after school",
+   "parts": [
+    [
+     "2017-09-10",
+     "2018-06-10",
+     35
+    ],
+    [
+     "2018-09-15",
+     "2018-11-01",
+     35
+    ],
+    [
+     "2019-01-20",
+     "2019-06-15",
+     35
+    ]
+   ]
+  },
+  {
+   "name": "Computer olympiad",
+   "parts": [
+    [
+     "2018-11-01",
+     "2018-12-11",
+     77
+    ],
+    [
+     "2018-12-11",
+     "2019-01-20",
+     105
+    ]
+   ]
+  },
+  {
+   "name": "University entrance exam",
+   "parts": [
+    [
+     "2019-10-01",
+     "2020-07-07",
+     91
+    ]
+   ]
+  },
+  {
+   "name": "Engineering, Tehran University",
+   "parts": [
+    [
+     "2020-10-01",
+     "2021-07-08",
+     40
+    ],
+    [
+     "2022-03-01",
+     "2022-06-20",
+     40
+    ]
+   ]
+  },
+  {
+   "name": "English",
+   "parts": [
+    [
+     "2021-10-01",
+     "2022-03-01",
+     70
+    ]
+   ]
+  },
+  {
+   "name": "B.Sc. in Tilburg",
+   "parts": [
+    [
+     "2022-09-01",
+     "2022-10-01",
+     40
+    ],
+    [
+     "2022-10-01",
+     "2022-12-01",
+     25
+    ],
+    [
+     "2022-12-01",
+     "2023-06-30",
+     6
+    ],
+    [
+     "2023-09-01",
+     "2024-06-30",
+     6
+    ],
+    [
+     "2024-09-01",
+     "2025-02-01",
+     14
+    ],
+    [
+     "2025-02-01",
+     "2025-07-01",
+     20
+    ]
+   ]
+  },
+  {
+   "name": "ChatGPT",
+   "parts": [
+    [
+     "2022-12-01",
+     "2022-12-15",
+     100
+    ]
+   ]
+  },
+  {
+   "name": "My own ideas",
+   "parts": [
+    [
+     "2022-12-15",
+     "2024-01-01",
+     60
+    ]
+   ]
+  },
+  {
+   "name": "LinkInLead",
+   "parts": [
+    [
+     "2024-01-01",
+     "2024-12-31",
+     60
+    ]
+   ]
+  },
+  {
+   "name": "Allianz, intern",
+   "parts": [
+    [
+     "2025-02-01",
+     "2025-07-01",
+     32
+    ]
+   ]
+  },
+  {
+   "name": "NeoCru",
+   "parts": [
+    [
+     "2025-04-01",
+     "2026-01-01",
+     16
+    ]
+   ]
+  },
+  {
+   "name": "Allianz, Data Engineer",
+   "open": true,
+   "parts": [
+    [
+     "2025-07-01",
+     "2025-09-01",
+     16
+    ],
+    [
+     "2025-09-01",
+     "2026-12-28",
+     40
+    ]
+   ]
+  },
+  {
+   "name": "Side projects and blogs",
+   "open": true,
+   "parts": [
+    [
+     "2026-01-01",
+     "2026-12-28",
+     15
+    ]
+   ]
+  }
+ ],
+ "chapters": [
+  [
+   "2014-09-01",
+   "Kamyaran"
+  ],
+  [
+   "2017-09-01",
+   "Sanandaj"
+  ],
+  [
+   "2022-03-15",
+   "Tehran"
+  ],
+  [
+   "2022-08-05",
+   "Degree and own products"
+  ],
+  [
+   "2025-02-01",
+   "Allianz"
+  ]
+ ],
+ "shared": [
+  [
+   "2026-04-04",
+   "Minecraft pyramid"
+  ],
+  [
+   "2026-04-12",
+   "Half Stupid"
+  ],
+  [
+   "2026-06-14",
+   "Meme Factory"
+  ],
+  [
+   "2026-07-23",
+   "Racing bot"
+  ],
+  [
+   "2026-10-04",
+   "Mood playlists"
+  ]
+ ],
+ "beats": [
+  {
+   "to": "2014-09-01",
+   "secs": 4.5,
+   "place": "all",
+   "head": "Everything that got me here",
+   "text": "Where I lived, what I learned, and how hard I was going. The hours are estimates, not a log."
+  },
+  {
+   "to": "2017-03-20",
+   "secs": 6,
+   "place": "kamyaran",
+   "when": "Middle school",
+   "head": "Kamyaran, Iran",
+   "text": "Born here. My family built houses, so I grew up visiting construction sites. A year of robotics won me the city's fighting robot contest.",
+   "big": [
+    [
+     "1st",
+     "robot fighting contest, in the city"
+    ]
+   ],
+   "learn": [
+    "Robotics"
+   ]
+  },
+  {
+   "to": "2017-06-20",
+   "secs": 3,
+   "place": "kamyaran",
+   "when": "End of middle school",
+   "head": "Into NODET",
+   "text": "Iran's schools for exceptional talents. Three months of studying for the exam.",
+   "big": [
+    [
+     "Got in",
+     "NODET"
+    ]
+   ],
+   "learn": [
+    "Math"
+   ]
+  },
+  {
+   "to": "2018-06-10",
+   "secs": 3,
+   "place": "sanandaj",
+   "when": "Grade 10",
+   "head": "Sanandaj",
+   "text": "High school at NODET, and studying at home on top of it.",
+   "learn": [
+    "Math"
+   ]
+  },
+  {
+   "to": "2018-09-15",
+   "secs": 3.2,
+   "place": "mashhad",
+   "when": "Summer",
+   "head": "Mashhad, for a contest",
+   "text": "Shahr-e Riazi, a team contest in math and economics.",
+   "spot": [
+    "mashhad",
+    "contest"
+   ],
+   "big": [
+    [
+     "1st",
+     "in the province"
+    ],
+    [
+     "22nd",
+     "in Iran"
+    ]
+   ],
+   "learn": [
+    "Math",
+    "Economics"
+   ]
+  },
+  {
+   "to": "2018-12-11",
+   "secs": 3.2,
+   "place": "sanandaj",
+   "when": "Grade 11",
+   "head": "Computer olympiad",
+   "text": "The first 40 days weren't code. Just math and statistics, 11 hours a day.",
+   "learn": [
+    "Math",
+    "Statistics"
+   ],
+   "show": "days80",
+   "half": 1,
+   "cap": "About 80 days, one bar per day"
+  },
+  {
+   "to": "2019-01-20",
+   "secs": 4.2,
+   "place": "sanandaj",
+   "when": "Grade 11",
+   "head": "Then I learned to code",
+   "text": "15 hours a day, for about 40 days.",
+   "big": [
+    [
+     "Top 80",
+     "in Iran"
+    ]
+   ],
+   "learn": [
+    "Programming",
+    "Algorithms"
+   ],
+   "show": "days80",
+   "half": 2,
+   "cap": "About 80 days, one bar per day"
+  },
+  {
+   "to": "2020-07-07",
+   "secs": 3,
+   "place": "sanandaj",
+   "when": "Grade 11 and 12",
+   "head": "The university exam",
+   "text": "About 13 hours a day, classes included.",
+   "big": [
+    [
+     "Got in",
+     "Tehran University"
+    ]
+   ]
+  },
+  {
+   "to": "2021-07-08",
+   "secs": 3.6,
+   "place": "tehran",
+   "head": "Engineering Science",
+   "text": "First year at Tehran University, remotely. I still lived in Sanandaj.",
+   "learn": [
+    "Engineering basics",
+    "AutoCAD"
+   ]
+  },
+  {
+   "to": "2022-03-01",
+   "secs": 3.2,
+   "place": "sanandaj",
+   "when": "Second year",
+   "head": "I stopped, and learned English",
+   "text": "Five months of nothing else.",
+   "big": [
+    [
+     "6.5",
+     "IELTS"
+    ]
+   ],
+   "learn": [
+    "English"
+   ]
+  },
+  {
+   "to": "2022-06-20",
+   "secs": 3.4,
+   "place": "tehran",
+   "head": "Tehran",
+   "text": "Back to studying, and finally living in the city for the last 3 months. Then I transferred to Tilburg.",
+   "learn": [
+    "Engineering basics"
+   ]
+  },
+  {
+   "to": "2022-09-01",
+   "secs": 4,
+   "place": "fly",
+   "head": "To the Netherlands",
+   "text": "New country, new degree."
+  },
+  {
+   "to": "2022-12-01",
+   "secs": 4,
+   "place": "nl",
+   "head": "Cognitive Science and AI",
+   "text": "Living in Dordrecht, studying in Tilburg.",
+   "learn": [
+    "Programming",
+    "Logic",
+    "Machine learning",
+    "NLP"
+   ]
+  },
+  {
+   "to": "2022-12-15",
+   "secs": 5,
+   "place": "nl",
+   "head": "ChatGPT comes out",
+   "text": "I kept the degree going on the side and went all in on this.",
+   "learn": [
+    "LLMs",
+    "Prompting"
+   ],
+   "show": "cross",
+   "cap": "Hours a week, autumn 2022"
+  },
+  {
+   "to": "2024-01-01",
+   "secs": 9.5,
+   "place": "nl",
+   "head": "One idea after another",
+   "text": "The main one: a website that first collected all of someone's info, then put it into a resume. I made a few for people and worked with two resume writers. Then ChatGPT got good enough to replace the whole idea.",
+   "show": "resume",
+   "used": [
+    "Wix",
+    "OpenAI API",
+    "Google Cloud"
+   ],
+   "cap": "The resume builder",
+   "inset": "left"
+  },
+  {
+   "to": "2024-12-31",
+   "secs": 5.5,
+   "place": "nl",
+   "head": "LinkInLead",
+   "text": "LinkedIn posts on autopilot. My own product, for a year.",
+   "show": "flow",
+   "big": [
+    [
+     "1 year",
+     "from start to finish"
+    ]
+   ],
+   "used": [
+    "Python",
+    "Flask",
+    "PostgreSQL",
+    "OpenAI API",
+    "Google Cloud",
+    "Docker"
+   ],
+   "cap": "How it worked"
+  },
+  {
+   "to": "2025-04-01",
+   "secs": 5.5,
+   "place": "nl",
+   "head": "Allianz, as an intern",
+   "text": "Next to the degree. I rebuilt old Oracle pipelines in dbt on Snowflake, and redesigned one that ran for about a day and a half.",
+   "show": "night",
+   "cap": "The same pipeline, before and after",
+   "big": [
+    [
+     "Minutes",
+     "instead of 1.5 days"
+    ]
+   ],
+   "used": [
+    "SQL",
+    "Oracle",
+    "dbt",
+    "Snowflake"
+   ]
+  },
+  {
+   "to": "2025-05-10",
+   "secs": 6.5,
+   "place": "nl",
+   "when": "Third year",
+   "head": "Can a name sound evil?",
+   "text": "My thesis: I trained models to guess how people judge a Dutch company from its name alone. The simple ones beat the neural networks.",
+   "show": "letters",
+   "cap": "Top three letters each way, in one model",
+   "big": [
+    [
+     "64",
+     "models tested"
+    ]
+   ],
+   "link": [
+    "https://github.com/hiwafeizi/thesis",
+    "The thesis"
+   ],
+   "used": [
+    "Python",
+    "scikit-learn",
+    "NLP",
+    "RobBERT"
+   ]
+  },
+  {
+   "to": "2025-07-01",
+   "secs": 6.5,
+   "place": "nl",
+   "head": "NeoCru",
+   "text": "An AI recruitment platform, built next to the internship and the thesis. Live, zero users, closed properly in December.",
+   "show": "neocru.webp",
+   "alt": "NeoCru recruiter dashboard with test applicants",
+   "cap2": "Autumn 2025, test applicants",
+   "link": [
+    "https://hiwafeizi.com/blog/neocru-is-dead",
+    "What it was"
+   ],
+   "used": [
+    "Python",
+    "Flask",
+    "PostgreSQL",
+    "JavaScript",
+    "OpenAI API",
+    "Google Cloud"
+   ]
+  },
+  {
+   "to": "2025-11-01",
+   "secs": 7,
+   "place": "nl",
+   "head": "Allianz, Data Engineer",
+   "big": [
+    [
+     "600+",
+     "tables my team moved to dbt"
+    ]
+   ],
+   "show": "compare",
+   "cap": "Updated tables, checked against the original",
+   "used": [
+    "dbt",
+    "Jinja",
+    "Snowflake",
+    "SQL"
+   ],
+   "text": "Degree finished. 16 hours a week that summer, then full time. I built the check that made sure nothing broke when we moved our tables."
+  },
+  {
+   "to": "2025-12-31",
+   "secs": 7,
+   "place": "nl",
+   "head": "5,000 tables nobody needed",
+   "big": [
+    [
+     "~5,000",
+     "tables retired"
+    ]
+   ],
+   "show": "diff",
+   "cap": "What our code declares, and what's in the warehouse",
+   "text": "I compared the warehouse with our code, then searched the whole repo for every leftover name. No mention anywhere: retired.",
+   "used": [
+    "dbt lineage",
+    "Snowflake",
+    "Python",
+    "SQL"
+   ]
+  },
+  {
+   "to": "2026-02-15",
+   "secs": 6.5,
+   "place": "nl",
+   "head": "A day's work in an hour",
+   "show": "files",
+   "cap": "Adding a new data source",
+   "text": "The AI workflow writes the files, I check the result. Anyone on the team can run it.",
+   "big": [
+    [
+     "8 h to 1 h",
+     "or less per source, 8 was the estimate"
+    ]
+   ],
+   "used": [
+    "LLMs",
+    "Prompting",
+    "dbt",
+    "Snowflake",
+    "SQL"
+   ]
+  },
+  {
+   "to": "2026-03-31",
+   "secs": 6.5,
+   "place": "nl",
+   "head": "80 files into documentation",
+   "text": "PDF, Word, Excel and PowerPoint files, turned into documentation for 70 tables, checked against how those tables look today.",
+   "show": "docs",
+   "cap": "Reading everything there was, in 3 languages",
+   "used": [
+    "Python",
+    "OpenAI API",
+    "Snowflake API",
+    "Azure"
+   ]
+  },
+  {
+   "to": "2026-04-04",
+   "secs": 3.2,
+   "place": "nl",
+   "shared": true,
+   "head": "A pyramid, in Python",
+   "text": "Minecraft, built by a script in a few hours.",
+   "show": "pyramid-aerial-view.webp",
+   "alt": "Minecraft pyramid from above",
+   "link": [
+    "https://hiwafeizi.com/blog/python-pyramid-minecraft",
+    "See inside"
+   ],
+   "used": [
+    "Python"
+   ]
+  },
+  {
+   "to": "2026-06-14",
+   "secs": 3.4,
+   "place": "nl",
+   "shared": true,
+   "head": "LinkedIn Meme Factory",
+   "text": "Posted memes by itself for 100 days. Almost nobody looked.",
+   "show": "days",
+   "big": [
+    [
+     "$0.34",
+     "AI cost, in total"
+    ]
+   ],
+   "link": [
+    "https://hiwafeizi.com/blog/linkedin-meme-factory",
+    "The post-mortem"
+   ],
+   "used": [
+    "Python",
+    "Grok API",
+    "Google Cloud",
+    "PostgreSQL"
+   ],
+   "cap": "One square per day, two memes a day"
+  },
+  {
+   "to": "2026-07-23",
+   "secs": 4.5,
+   "place": "nl",
+   "shared": true,
+   "head": "A bot that learned to race",
+   "text": "29 experiments. This is a race it won, its two pods are coral.",
+   "show": "race",
+   "alt": "One race the bot won, its two pods in coral",
+   "big": [
+    [
+     "459th",
+     "in the world, of 233,508"
+    ]
+   ],
+   "link": [
+    "https://hiwafeizi.com/blog/mad-pod-racing",
+    "All the experiments"
+   ],
+   "used": [
+    "PyTorch",
+    "Reinforcement learning",
+    "Python"
+   ]
+  },
+  {
+   "to": "2026-10-04",
+   "secs": 4.5,
+   "place": "nl",
+   "shared": true,
+   "head": "3,472 songs, sorted by feeling",
+   "text": "Every dot is one of the 3,197 I could analyse. Left is sad, right is happy, up is aggressive.",
+   "show": "songs",
+   "alt": "Map of liked songs coloured by mood",
+   "link": [
+    "https://hiwafeizi.com/blog/liked-songs-by-feeling",
+    "How it works"
+   ],
+   "used": [
+    "Python",
+    "scikit-learn",
+    "JavaScript"
+   ]
+  },
+  {
+   "to": "2026-12-28",
+   "secs": 7,
+   "place": "all",
+   "head": "That's the story so far",
+   "text": "The longer versions of most of this are on my blog.",
+   "link": [
+    "https://hiwafeizi.com/blog/",
+    "Blog"
+   ],
+   "link2": [
+    "https://www.linkedin.com/in/hiwa-feizi-a9a620167/",
+    "LinkedIn"
+   ]
+  }
+ ]
+}

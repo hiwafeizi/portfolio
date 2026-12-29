@@ -989,3 +989,44 @@ section {
     white-space: nowrap;
     border: 0;
 }
+
+/* Film under the summary (story/index.html in a frame) */
+.film-panel {
+    margin-top: 2.5rem;
+}
+
+.film-panel h2 {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+}
+
+.film-frame {
+    aspect-ratio: 1072 / 775;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #0b1b24;
+    box-shadow: var(--shadow);
+}
+
+.film-frame iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+@media (max-width: 700px) {
+    .film-frame {
+        aspect-ratio: auto;
+        height: 660px;
+        margin: 0 -12px;
+        border-radius: 18px;
+    }
+}
+
+/* Phones: the menu takes a fifth of the screen, so it scrolls away and the film fits */
+@media (max-width: 600px) {
+    .navbar {
+        position: static;
+    }
+}
