@@ -504,14 +504,14 @@ const initSkillsToast = () => {
 
 initSkillsToast();
 
-// Film under the summary: loaded only when it is about to be seen, starts on its own play button.
+// Film under the summary: loaded a little before it is seen, plays while it is in view.
 (() => {
     const box = document.getElementById("film");
     if (!box) return;
     const load = () => {
         const frame = document.createElement("iframe");
         frame.src = "story/";
-        frame.title = "How I got here: a 2 minute film";
+        frame.title = "My intro: a 2 minute film";
         frame.allow = "fullscreen";
         box.replaceChildren(frame);
     };
@@ -521,6 +521,6 @@ initSkillsToast();
             seen.disconnect();
             load();
         }
-    }, { rootMargin: "300px" });
+    }, { rootMargin: "1500px" });
     seen.observe(box);
 })();

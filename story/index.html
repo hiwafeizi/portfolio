@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,"><link rel="canonical" href="https://hiwafeizi.com/"><title>Everything that got me here</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
+<link rel="preload" href="story.json" as="fetch" crossorigin><link rel="preload" href="map.json" as="fetch" crossorigin><link rel="preload" href="work.json" as="fetch" crossorigin>
 <style>
 :root{color-scheme:dark;--bg:#0b1b24;--ink:#f1f6f6;--mut:#a9bfc6;--line:#24404c;--study:#35bdbb;--push:#f4b942;--build:#f26b4f;--work:#a9d3e0;--sea:#0a4252}
 [hidden]{display:none!important}*{box-sizing:border-box;min-width:0}html,body{height:100%}
@@ -41,7 +42,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a:focu
 <div class="foot"><div class="ctl"><button id="prev" aria-label="Previous part"><svg viewBox="0 0 20 20"><path d="M3 3h3v14H3zM17 3v14L7 10z"/></svg></button><button id="play" aria-label="Pause"></button><button id="next" aria-label="Next part"><svg viewBox="0 0 20 20"><path d="M14 3h3v14h-3zM3 3v14l10-7z"/></svg></button><button id="speed" aria-label="Playback speed">1x</button><button id="full" aria-label="Full screen" hidden><svg viewBox="0 0 20 20"><path d="M2 2h6v2.4H4.4V8H2zM12 2h6v6h-2.4V4.4H12zM2 12h2.4v3.6H8V18H2zM15.6 12H18v6h-6v-2.4h3.6z"/></svg></button></div>
 <svg id="tl" tabindex="0" role="slider" aria-label="Timeline, 2014 to 2026"></svg></div>
 </main>
-<button id="start" aria-label="Play the film, 2 minutes"><span><svg viewBox="0 0 20 20"><path d="M5 2l13 8-13 8z"/></svg></span>2 minutes</button>
+<button id="start" hidden aria-label="Play the film, 2 minutes"><span><svg viewBox="0 0 20 20"><path d="M5 2l13 8-13 8z"/></svg></span>2 minutes</button>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nf=n=>Math.round(n).toLocaleString('en-US');
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,D=s=>Date.parse(s+'T00:00Z')/864e5,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=q=>q<.5?4*q**3:1-(-2*q+2)**3/2;
@@ -75,7 +76,7 @@ Promise.all(['story.json','map.json','work.json'].map(f=>fetch(f).then(r=>r.json
   const legs=[];B.forEach((b,i)=>{if(b.home!==b.prev)legs.push({i,a:b.prev,b:b.home})});
   function drawOver(c,i,q){const[cx,cy,k]=c,X=p=>[(p[0]-cx)*k+w/2,(p[1]-cy)*k+h*.44],b=B[i],e1=ease(q),all=b.place==='all',wide=w/k>700,nl=b.place==='nl'&&q>.6;go.setTransform(dpr,0,0,dpr,0,0);go.clearRect(0,0,w,h);
     let head=null;const seen=new Map([[HM[0][1],'']]);go.strokeStyle='#f4b942';go.lineWidth=3;go.lineCap='round';
-    for(const l of legs){if(!all&&l.i>i)break;const e=all||l.i<i?1:e1;if(e<=0)continue;const a=X(P[l.a]),z0=X(P[l.b]),dx=z0[0]-a[0],dy=z0[1]-a[1],s=dx<0?1:-1,m=[(a[0]+z0[0])/2+dy*.16*s,(a[1]+z0[1])/2-dx*.16*s];
+    for(const l of legs){if(!all&&l.i>i)break;const n=legs.indexOf(l),op=!i&&!still,e=op?ease(cl((t/(b.secs-1.1)-[0,.08,.24][n])/[.08,.16,.76][n])):all||l.i<i?1:e1;if(e<=0)continue;const a=X(P[l.a]),z0=X(P[l.b]),dx=z0[0]-a[0],dy=z0[1]-a[1],s=dx<0?1:-1,m=[(a[0]+z0[0])/2+dy*.16*s,(a[1]+z0[1])/2-dx*.16*s];
       const u=[a[0]+(m[0]-a[0])*e,a[1]+(m[1]-a[1])*e],v=[m[0]+(z0[0]-m[0])*e,m[1]+(z0[1]-m[1])*e],z=[u[0]+(v[0]-u[0])*e,u[1]+(v[1]-u[1])*e];
       go.globalAlpha=all||l.i===i?1:.45;go.beginPath();go.moveTo(...a);go.quadraticCurveTo(...u,...z);go.stroke();go.globalAlpha=1;if(e>.98)seen.set(l.b,'');else head=z}
     if(nl)NL.forEach(s=>seen.has(s)||seen.set(s,''));
@@ -172,19 +173,19 @@ Promise.all(['story.json','map.json','work.json'].map(f=>fetch(f).then(r=>r.json
     const dots=S.shared.map(p=>`<circle cx="${X(D(p[0]))}" cy="${Y(62)}" r="${small?3:4}" fill="#fff"><title>${esc(p[1])}, shared ${esc(p[0])}</title></circle>`).join('');
     tl.innerHTML=`<defs><clipPath id="cp"><rect id="cr" x="0" y="-4" height="${th+4}" width="0"/></clipPath></defs><rect width="${tw}" height="${th}" fill="transparent"/><g opacity=".3">${r}</g><g clip-path="url(#cp)">${r}${dots}</g><line x1="0" x2="${tw}" y1="${Y(40)}" y2="${Y(40)}" stroke="#fff" stroke-opacity=".45" stroke-dasharray="3 5"/><text x="2" y="${Y(40)-5}">40 h</text>${ch}${yr}<g id="hd"><line y1="-2" y2="${th-20}" stroke="#fff" stroke-width="2.5"/><g id="pl"><rect x="-36" y="${th-19}" width="72" height="20" rx="5" fill="#fff"/><text id="pt" y="${th-4}" text-anchor="middle" style="fill:#0b1b24;font-weight:700"></text></g></g>`}
   /* player */
-  let t=0,on=false,sp=1,last=0;
+  let t=0,on=false,held=still,sp=1,last=0;
   function render(dt=0,snap=true){const i=beatAt(t),b=B[i],q=cl((t-b.t0)/b.secs),d=dateAt(t),mv=b.place==='fly'?2.8:Math.min(1.4,b.secs*.45),c=camera(i,still?1:cl((t-b.t0)/mv));drawBase(c);drawOver(c,i,still?1:cl((t-b.t0)/mv));stage(i,q);big(i,q);side(i,d,q);const rt=i?rateAt(i===B.length-1?d1:d):0;needle=snap||still?rt:needle+(rt-needle)*Math.min(1,dt*7);dial();
     const x=X(d);$('cr').setAttribute('width',x);$('hd').setAttribute('transform',`translate(${x} 0)`);$('pl').setAttribute('transform',`translate(${cl(x,LG+30,tw-36)-x} 0)`);$('pt').textContent=new Date(d*864e5).toLocaleDateString('en-GB',{month:'short',year:'numeric',timeZone:'UTC'});tl.setAttribute('aria-valuenow',Math.round(t));tl.setAttribute('aria-valuemax',Math.round(T));tl.setAttribute('aria-valuetext',$('date').textContent+', '+b.head)}
   const btn=()=>{$('play').innerHTML=t>=T?ICON.again:on?ICON.pause:ICON.play;$('play').setAttribute('aria-label',t>=T?'Play again':on?'Pause':'Play')};
   function loop(n){if(!on)return;const dt=Math.min(.1,(n-last)/1000)*sp;t=Math.min(T,t+dt);last=n;render(dt,false);if(t>=T){on=false;btn();return}requestAnimationFrame(loop)}
   const run=v=>{if(v)$('start').hidden=true;if(v&&t>=T)t=0;const go=v&&!on;on=v;btn();if(go){last=performance.now();requestAnimationFrame(loop)}},seek=x=>{t=cl(x,0,T);render();btn()};
   const part=n=>{const i=beatAt(t);seek(n<0&&t-B[i].t0>1.5?B[i].t0:B[cl(i+n,0,B.length-1)].t0+.01)};
-  $('play').onclick=()=>run(!on);$('start').onclick=()=>{run(true);$('play').focus({preventScroll:true})};if(document.fullscreenEnabled){$('full').hidden=false;$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}new IntersectionObserver(e=>{if(!e[0].isIntersecting&&on)run(false)}).observe(document.querySelector('.app'));$('prev').onclick=()=>part(-1);$('next').onclick=()=>part(1);$('speed').onclick=()=>{sp=sp===1?2:sp===2?.5:1;$('speed').textContent=sp+'x'};
+  $('play').onclick=()=>{held=on;run(!on)};if(still)$('start').hidden=false;$('start').onclick=()=>{held=false;run(true);$('play').focus({preventScroll:true})};if(document.fullscreenEnabled){$('full').hidden=false;$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}new IntersectionObserver(e=>{const v=e.at(-1).intersectionRatio;if(v>=.45&&!on&&!held&&t<T)run(true);else if(v<.15&&on)run(false)},{threshold:[0,.15,.45,.6]}).observe(document.querySelector('.app'));$('prev').onclick=()=>part(-1);$('next').onclick=()=>part(1);$('speed').onclick=()=>{sp=sp===1?2:sp===2?.5:1;$('speed').textContent=sp+'x'};
   let drag=false,res=false;const at=e=>seek(timeAt(d0+cl((e.clientX-tl.getBoundingClientRect().left-LG)/(tw-LG))*(d1-d0)));
   tl.addEventListener('pointerdown',e=>{drag=true;res=on;run(false);tl.setPointerCapture(e.pointerId);at(e)});tl.addEventListener('pointermove',e=>drag&&at(e));for(const x of['pointerup','pointercancel'])tl.addEventListener(x,()=>{if(drag){drag=false;if(res&&t<T)run(true)}});
-  addEventListener('keydown',e=>{if(!$('start').hidden)return;if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();run(!on)}else if(e.key==='ArrowRight')part(1);else if(e.key==='ArrowLeft')part(-1)});
+  addEventListener('keydown',e=>{if(!$('start').hidden)return;if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();held=on;run(!on)}else if(e.key==='ArrowRight')part(1);else if(e.key==='ArrowLeft')part(-1)});
   const ro=new ResizeObserver(()=>{size();timeline();render()});ro.observe(base);ro.observe(tl);size();timeline();
   document.fonts?.ready.then(()=>{camKey='';render()});render();btn();if(on){last=performance.now();requestAnimationFrame(loop)}
-  window.film={seek:x=>{$('start').hidden=true;run(false);seek(x)},length:T,beats:B};
+  window.film={seek:x=>{$('start').hidden=true;held=true;run(false);seek(x)},length:T,beats:B};
 }).catch(e=>{console.error(e);$('info').insertAdjacentHTML('beforeend','<p>The page data did not load. Please refresh.</p>')});
 }</script></body></html>
