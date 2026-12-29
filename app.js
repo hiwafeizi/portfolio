@@ -503,24 +503,3 @@ const initSkillsToast = () => {
 };
 
 initSkillsToast();
-
-// Film under the summary: loaded a little before it is seen, plays while it is in view.
-(() => {
-    const box = document.getElementById("film");
-    if (!box) return;
-    const load = () => {
-        const frame = document.createElement("iframe");
-        frame.src = "story/";
-        frame.title = "My intro: a 2 minute film";
-        frame.allow = "fullscreen";
-        box.replaceChildren(frame);
-    };
-    if (!("IntersectionObserver" in window)) return load();
-    const seen = new IntersectionObserver((entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-            seen.disconnect();
-            load();
-        }
-    }, { rootMargin: "1500px" });
-    seen.observe(box);
-})();
