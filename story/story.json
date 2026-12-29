@@ -1,6 +1,6 @@
 {
- "title": "Everything that got me here",
- "who": "Hiwa Feizi, Data Engineer at Allianz",
+ "title": "Hiwa Feizi, my intro",
+ "who": "2014 to 2026, ",
  "start": "2014-09-01",
  "end": "2026-12-28",
  "places": {
@@ -339,8 +339,8 @@
    "to": "2014-09-01",
    "secs": 3.8,
    "place": "all",
-   "head": "Everything that got me here",
-   "text": "The hours are estimates."
+   "head": "Hiwa Feizi",
+   "text": "Data Engineer at Allianz. Hours a week are estimates."
   },
   {
    "to": "2017-03-20",
