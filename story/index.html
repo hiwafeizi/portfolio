@@ -33,6 +33,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a:focu
 .foot{grid-template-columns:1fr;gap:4px;padding:8px 16px 10px}.ctl{justify-content:center;order:2}#tl{height:86px}}
 @media(max-width:1000px) and (orientation:landscape) and (max-height:720px){.app{grid-template-columns:minmax(0,1fr) 300px}.side{padding:8px 14px;gap:5px}.date{margin:0}.date b{font-size:15px}.when{font-size:13px}.info{min-height:0}h1{font-size:19px}#info p{font-size:13px;line-height:1.32;margin-top:3px}.gauge{max-width:130px}.gauge text{font-size:22px}.read{margin-top:-18px}.read b{font-size:24px}.read span,.learn{display:none}.read em{font-size:12px;margin:0}#tasks{gap:2px;padding-top:5px}.t{font-size:12px}.big div{font-size:13px;max-width:30vw}.big b{font-size:36px}.foot{padding:4px 14px}#tl{height:74px}}
 @media(max-width:820px) and (orientation:portrait) and (max-height:720px){.learn{display:none}.cap{font-size:11.5px;top:2.5%;white-space:nowrap}.cap.low{white-space:normal;background:rgba(8,22,29,.86);padding:4px 8px;border-radius:6px}.info{min-height:122px}#info p{font-size:14.5px;line-height:1.36}h1{font-size:22px}.side{grid-template-columns:112px minmax(0,1fr);gap:4px 14px;padding:8px 16px 4px}.read b{font-size:24px}.read{margin-top:-17px}.read em{line-height:1.15}#tasks{min-height:96px;gap:4px}.t{font-size:13px;line-height:1.25}#tl{height:72px}.foot{gap:0;padding:6px 16px 6px}#play{width:48px;height:48px}}
+@media(max-height:790px) and (min-width:1001px){.side{gap:8px;padding-top:14px;padding-bottom:8px}.gauge{max-width:216px}.read{margin-top:-33px}.read b{font-size:32px}.gauge text{font-size:15px}#tasks{padding-top:7px}}
+@media(max-width:820px) and (orientation:portrait){#dial{align-self:start}.read em{min-height:29px;line-height:1.2}}
+#tasks{align-content:start!important}
 #start{position:fixed;inset:0;z-index:9;width:100%;display:grid;place-content:center;justify-items:center;gap:14px;background:rgba(8,22,29,.62);font-weight:700;font-size:17px;border-radius:0}#start span{width:92px;height:92px;border-radius:50%;background:#ffd27a;color:#0b1b24;display:grid;place-items:center;transition:transform .2s}#start:hover span{transform:scale(1.07)}#start svg{width:38px;height:38px;fill:currentColor;margin-left:5px}#start:focus-visible{outline-offset:-6px}
 @media(max-width:820px) and (orientation:portrait){body:has(#start:not([hidden])) .info{visibility:hidden}}
 </style></head><body>
@@ -42,7 +45,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a:focu
 <div class="foot"><div class="ctl"><button id="prev" aria-label="Previous part"><svg viewBox="0 0 20 20"><path d="M3 3h3v14H3zM17 3v14L7 10z"/></svg></button><button id="play" aria-label="Pause"></button><button id="next" aria-label="Next part"><svg viewBox="0 0 20 20"><path d="M14 3h3v14h-3zM3 3v14l10-7z"/></svg></button><button id="speed" aria-label="Playback speed">1x</button><button id="full" aria-label="Full screen" hidden><svg viewBox="0 0 20 20"><path d="M2 2h6v2.4H4.4V8H2zM12 2h6v6h-2.4V4.4H12zM2 12h2.4v3.6H8V18H2zM15.6 12H18v6h-6v-2.4h3.6z"/></svg></button></div>
 <svg id="tl" tabindex="0" role="slider" aria-label="Timeline, 2014 to 2026"></svg></div>
 </main>
-<button id="start" hidden aria-label="Play the film, 2 minutes"><span><svg viewBox="0 0 20 20"><path d="M5 2l13 8-13 8z"/></svg></span>2 minutes</button>
+<button id="start" hidden aria-label="Play the film"><span><svg viewBox="0 0 20 20"><path d="M5 2l13 8-13 8z"/></svg></span>Play</button>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nf=n=>Math.round(n).toLocaleString('en-US');
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,D=s=>Date.parse(s+'T00:00Z')/864e5,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=q=>q<.5?4*q**3:1-(-2*q+2)**3/2;
@@ -145,8 +148,8 @@ Promise.all(['story.json','map.json','work.json'].map(f=>fetch(f).then(r=>r.json
   let shown='',bw=-1;
   function stage(i,q){const b=B[i],m=$('stage'),v=$('view');v.classList.toggle('work',!!b.show);v.classList.toggle('lt',b.inset==='left');$('cap').textContent=b.cap||b.cap2||'';$('cap').classList.toggle('low',!!b.cap2);v.classList.toggle('pic',!!b.show&&(/\./.test(b.show)||/race|songs/.test(b.show)));if(!b.show){return}
     if(shown!==b.show){shown=b.show;m.innerHTML=/\./.test(b.show)?`<img src="${esc(b.show)}" alt="${esc(b.alt)}">`:`<canvas role="img" aria-label="${esc(b.alt||b.head)}"></canvas>`}
-    const s=q*b.secs,c=m.firstChild;m.style.opacity=still?1:cl(s/.45);if(c.tagName==='CANVAS'){const a=c.clientWidth,z=c.clientHeight,x=Math.round(a*dpr),y=Math.round(z*dpr);if(c.width!==x||c.height!==y){c.width=x;c.height=y}const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,a,z);VIZ[b.show](g,a,z,cl((s-.4)/(b.secs-1.6)),b)}}
-  function big(i,q){const b=B[i],m=$('big');if(bw!==i){bw=i;m.innerHTML=(b.big||[]).map(x=>`<div><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('')}const s=q*b.secs;[...m.children].forEach((c,j)=>{const e=cl((s-.8-j*.5)/.4);c.style.opacity=Math.min(e,cl((b.secs-s)/.25));c.style.transform=still?'':`translateY(${(1-ease(e))*26}px)`})}
+    const s=q*b.secs,c=m.firstChild;m.style.opacity=still?1:cl(s/.45);if(c.tagName==='CANVAS'){const a=c.clientWidth,z=c.clientHeight,x=Math.round(a*dpr),y=Math.round(z*dpr);if(c.width!==x||c.height!==y){c.width=x;c.height=y}const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,a,z);VIZ[b.show](g,a,z,cl((s-.25)/(b.secs-1.25)),b)}}
+  function big(i,q){const b=B[i],m=$('big');if(bw!==i){bw=i;m.innerHTML=(b.big||[]).map(x=>`<div><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('')}const s=q*b.secs;[...m.children].forEach((c,j)=>{const e=cl((s-.45-j*.3)/.35);c.style.opacity=Math.min(e,cl((b.secs-s)/.25));c.style.transform=still?'':`translateY(${(1-ease(e))*26}px)`})}
   /* side panel: the story, then the speedometer. up to 40 hours is the green zone */
   const Z=[[0,40,'#5fd08a'],[40,60,'#ffd27a'],[60,80,'#ff9d4d'],[80,120,'#ff5d55']],col=r=>Z.find(z=>r<=z[1])[2],MAX=120,pt=(v,r)=>{const a=Math.PI*(1-v/MAX);return[150+r*Math.cos(a),150-r*Math.sin(a)]},arc=(a,b,r)=>`M${pt(a,r)}A${r} ${r} 0 0 1 ${pt(b,r)}`;
   $('gauge').innerHTML=`<svg viewBox="0 -4 300 162" aria-hidden="true">${Z.map(z=>`<path d="${arc(z[0]+.7,z[1]-.7,122)}" fill="none" stroke="${z[2]}" stroke-width="20" opacity=".3"/>`).join('')}${Z.map((z,i)=>`<path id="z${i}" fill="none" stroke="${z[2]}" stroke-width="20"/>`).join('')}${[0,40,80,120].map(v=>{const p=pt(v,97);return`<text x="${p[0]}" y="${p[1]+(v===0||v===120?-3:7)}" text-anchor="middle">${v}</text>`}).join('')}<path id="needle" d="M150 28L145 46L155 46Z" fill="#fff"/></svg>`;
@@ -157,11 +160,16 @@ Promise.all(['story.json','map.json','work.json'].map(f=>fetch(f).then(r=>r.json
   const first=new Map();B.forEach((b,i)=>(b.learn||b.used||[]).forEach(x=>first.has(x)||first.set(x,i)));
   const skills=b=>{const l=b.learn||b.used;return l?`<div class="learn"><em>${b.learn?'Learning':'Built with'}</em>${l.map(x=>`<span class="${first.get(x)===B.indexOf(b)?'new':''}">${esc(x)}</span>`).join('')}</div>`:''};
   let was=-1,tkey='-';
-  function side(i,d,q){const b=B[i];if(i!==was){was=i;$('info').innerHTML=`<h1>${esc(b.head)}</h1><p>${esc(b.text)}</p>${skills(b)}${b.link?`<p>${[b.link,b.link2].filter(Boolean).map(l=>`<a href="${esc(l[0])}" target="_blank" rel="noopener">${esc(l[1])}</a>`).join('')}</p>`:''}`;$('when').textContent=i?b.when||'':S.who.split(', ')[1];
+  const infoHTML=b=>`<h1>${esc(b.head)}</h1><p>${esc(b.text)}</p>${skills(b)}${b.link?`<p>${[b.link,b.link2].filter(Boolean).map(l=>`<a href="${esc(l[0])}" target="_blank" rel="noopener">${esc(l[1])}</a>`).join('')}</p>`:''}`;
+  const onAt=(i,d)=>i?TK.map(t=>[t,t.parts.find(p=>d>=p[0]&&(d<p[1]||(p[1]>=d1&&d<=p[1])))]).filter(x=>x[1]):[];
+  const taskHTML=on=>on.map(([t,p])=>{const n=new Set(t.parts.map(p=>p[2])).size<2?t.w:Math.round(t.parts.filter(o=>o[2]===p[2]).reduce((s,o)=>s+o[1]-o[0],0)/7);return`<div class="t"><b>${esc(t.name)}</b><span>${Math.round(p[2])} h a week, ${t.open&&p[1]>=d1?'ongoing':n+' weeks'}</span></div>`}).join('');
+  /* give the text and the task list the room of their longest scene, so the meter never moves */
+  function pin(){const I=document.querySelector('.info'),K=$('tasks');I.style.minHeight=K.style.minHeight='0px';I.style.alignSelf=K.style.alignSelf='start';let a=0,z=0;B.forEach((b,i)=>{$('info').innerHTML=infoHTML(b);$('when').textContent=i?b.when||'':S.who.split(', ')[1];$('date').textContent=i?(b.shared?'Shared 23 September 2026':'About September 2020'):S.who.split(', ')[0];a=Math.max(a,I.offsetHeight);for(const g of[.05,.5,.95]){K.innerHTML=taskHTML(onAt(i,b.from+(b.end-b.from)*g));z=Math.max(z,K.offsetHeight)}});I.style.alignSelf=K.style.alignSelf='';I.style.minHeight=a+'px';K.style.minHeight=z+'px';was=-1;tkey=null}
+  function side(i,d,q){const b=B[i];if(i!==was){was=i;$('info').innerHTML=infoHTML(b);$('when').textContent=i?b.when||'':S.who.split(', ')[1];
 }
     /* only what runs on this very date, with the weeks it ran at this pace */
-    const on=i?TK.map(t=>[t,t.parts.find(p=>d>=p[0]&&(d<p[1]||(p[1]>=d1&&d<=p[1])))]).filter(x=>x[1]):[],k=on.map(x=>x[0].name+x[1][2]).join();
-    if(k!==tkey){tkey=k;$('tasks').innerHTML=on.map(([t,p])=>{const n=new Set(t.parts.map(p=>p[2])).size<2?t.w:Math.round(t.parts.filter(o=>o[2]===p[2]).reduce((s,o)=>s+o[1]-o[0],0)/7);return`<div class="t"><b>${esc(t.name)}</b><span>${Math.round(p[2])} h a week, ${t.open&&p[1]>=d1?'ongoing':n+' weeks'}</span></div>`}).join('');$('tasks').style.visibility=on.length?'':'hidden'}
+    const on=onAt(i,d),k=on.map(x=>x[0].name+x[1][2]).join();
+    if(k!==tkey){tkey=k;$('tasks').innerHTML=taskHTML(on);$('tasks').style.visibility=on.length?'':'hidden'}
     $('dial').style.opacity=on.length?1:0;
     $('info').style.opacity=still?1:cl(q*b.secs/.3);const D8=new Date(d*864e5),o={month:'long',year:'numeric',timeZone:'UTC'};if(b.shared)o.day='numeric';const s=D8.toLocaleDateString('en-GB',o);$('date').textContent=i?b.shared?'Shared '+new Date(b.end*864e5).toLocaleDateString('en-GB',o):(d<D(S.approx_until)?'About ':'')+s:S.who.split(', ')[0]}
   /* timeline: hours a week over the years, in the speedometer's colours */
@@ -173,7 +181,7 @@ Promise.all(['story.json','map.json','work.json'].map(f=>fetch(f).then(r=>r.json
     const dots=S.shared.map(p=>`<circle cx="${X(D(p[0]))}" cy="${Y(62)}" r="${small?3:4}" fill="#fff"><title>${esc(p[1])}, shared ${esc(p[0])}</title></circle>`).join('');
     tl.innerHTML=`<defs><clipPath id="cp"><rect id="cr" x="0" y="-4" height="${th+4}" width="0"/></clipPath></defs><rect width="${tw}" height="${th}" fill="transparent"/><g opacity=".3">${r}</g><g clip-path="url(#cp)">${r}${dots}</g><line x1="0" x2="${tw}" y1="${Y(40)}" y2="${Y(40)}" stroke="#fff" stroke-opacity=".45" stroke-dasharray="3 5"/><text x="2" y="${Y(40)-5}">40 h</text>${ch}${yr}<g id="hd"><line y1="-2" y2="${th-20}" stroke="#fff" stroke-width="2.5"/><g id="pl"><rect x="-36" y="${th-19}" width="72" height="20" rx="5" fill="#fff"/><text id="pt" y="${th-4}" text-anchor="middle" style="fill:#0b1b24;font-weight:700"></text></g></g>`}
   /* player */
-  let t=0,on=false,held=still,sp=1,last=0;
+  let pw='',t=0,on=false,held=still,sp=1,last=0;
   function render(dt=0,snap=true){const i=beatAt(t),b=B[i],q=cl((t-b.t0)/b.secs),d=dateAt(t),mv=b.place==='fly'?2.8:Math.min(1.4,b.secs*.45),c=camera(i,still?1:cl((t-b.t0)/mv));drawBase(c);drawOver(c,i,still?1:cl((t-b.t0)/mv));stage(i,q);big(i,q);side(i,d,q);const rt=i?rateAt(i===B.length-1?d1:d):0;needle=snap||still?rt:needle+(rt-needle)*Math.min(1,dt*7);dial();
     const x=X(d);$('cr').setAttribute('width',x);$('hd').setAttribute('transform',`translate(${x} 0)`);$('pl').setAttribute('transform',`translate(${cl(x,LG+30,tw-36)-x} 0)`);$('pt').textContent=new Date(d*864e5).toLocaleDateString('en-GB',{month:'short',year:'numeric',timeZone:'UTC'});tl.setAttribute('aria-valuenow',Math.round(t));tl.setAttribute('aria-valuemax',Math.round(T));tl.setAttribute('aria-valuetext',$('date').textContent+', '+b.head)}
   const btn=()=>{$('play').innerHTML=t>=T?ICON.again:on?ICON.pause:ICON.play;$('play').setAttribute('aria-label',t>=T?'Play again':on?'Pause':'Play')};
@@ -184,8 +192,8 @@ Promise.all(['story.json','map.json','work.json'].map(f=>fetch(f).then(r=>r.json
   let drag=false,res=false;const at=e=>seek(timeAt(d0+cl((e.clientX-tl.getBoundingClientRect().left-LG)/(tw-LG))*(d1-d0)));
   tl.addEventListener('pointerdown',e=>{drag=true;res=on;run(false);tl.setPointerCapture(e.pointerId);at(e)});tl.addEventListener('pointermove',e=>drag&&at(e));for(const x of['pointerup','pointercancel'])tl.addEventListener(x,()=>{if(drag){drag=false;if(res&&t<T)run(true)}});
   addEventListener('keydown',e=>{if(!$('start').hidden)return;if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();held=on;run(!on)}else if(e.key==='ArrowRight')part(1);else if(e.key==='ArrowLeft')part(-1)});
-  const ro=new ResizeObserver(()=>{size();timeline();render()});ro.observe(base);ro.observe(tl);size();timeline();
-  document.fonts?.ready.then(()=>{camKey='';render()});render();btn();if(on){last=performance.now();requestAnimationFrame(loop)}
+  const ro=new ResizeObserver(()=>{if(pw!==innerWidth+'x'+innerHeight){pw=innerWidth+'x'+innerHeight;pin()}size();timeline();render()});ro.observe(base);ro.observe(tl);pw=innerWidth+'x'+innerHeight;pin();size();timeline();
+  document.fonts?.ready.then(()=>{pin();size();render()});render();btn();if(on){last=performance.now();requestAnimationFrame(loop)}
   window.film={seek:x=>{$('start').hidden=true;held=true;run(false);seek(x)},length:T,beats:B};
 }).catch(e=>{console.error(e);$('info').insertAdjacentHTML('beforeend','<p>The page data did not load. Please refresh.</p>')});
 }</script></body></html>
