@@ -340,15 +340,15 @@
    "secs": 3.8,
    "place": "all",
    "head": "Everything that got me here",
-   "text": "Where I lived, what I learned, and how hard I was going. The hours are estimates, not a log."
+   "text": "The hours are estimates."
   },
   {
    "to": "2017-03-20",
-   "secs": 6,
+   "secs": 4.5,
    "place": "kamyaran",
    "when": "Middle school",
    "head": "Kamyaran, Iran",
-   "text": "Born here. My family built houses, so I grew up visiting construction sites. A year of robotics won me the city's fighting robot contest.",
+   "text": "Born here. A year of robotics in middle school.",
    "big": [
     [
      "1st",
@@ -419,7 +419,7 @@
    "place": "sanandaj",
    "when": "Grade 11",
    "head": "Computer olympiad",
-   "text": "The first 40 days weren't code. Just math and statistics, 11 hours a day.",
+   "text": "First 40 days: math and statistics, 11 hours a day.",
    "learn": [
     "Math",
     "Statistics"
@@ -468,7 +468,7 @@
    "secs": 3.6,
    "place": "tehran",
    "head": "Engineering Science",
-   "text": "First year at Tehran University, remotely. I still lived in Sanandaj.",
+   "text": "First year at Tehran University, remotely from Sanandaj.",
    "learn": [
     "Engineering basics",
     "AutoCAD"
@@ -479,8 +479,8 @@
    "secs": 3.2,
    "place": "sanandaj",
    "when": "Second year",
-   "head": "I stopped, and learned English",
-   "text": "Five months of nothing else.",
+   "head": "Learning English",
+   "text": "Five months, full time.",
    "big": [
     [
      "6.5",
@@ -496,7 +496,7 @@
    "secs": 3.4,
    "place": "tehran",
    "head": "Tehran",
-   "text": "Back to studying, and finally living in the city for the last 3 months. Then I transferred to Tilburg.",
+   "text": "Back to the degree. The last 3 months I lived in Tehran.",
    "learn": [
     "Engineering basics"
    ]
@@ -506,7 +506,7 @@
    "secs": 4,
    "place": "fly",
    "head": "To the Netherlands",
-   "text": "New country, new degree."
+   "text": "Transferred to Tilburg University."
   },
   {
    "to": "2022-12-01",
@@ -536,10 +536,10 @@
   },
   {
    "to": "2024-01-01",
-   "secs": 9.5,
+   "secs": 8,
    "place": "nl",
    "head": "One idea after another",
-   "text": "The main one: a website that first collected all of someone's info, then put it into a resume. I made a few for people and worked with two resume writers. Then ChatGPT got good enough to replace the whole idea.",
+   "text": "The main one: a website that collected someone's info and put it into a resume. I worked with two resume writers on it. Then ChatGPT could do it by itself.",
    "show": "resume",
    "used": [
     "Wix",
@@ -554,7 +554,7 @@
    "secs": 5.5,
    "place": "nl",
    "head": "LinkInLead",
-   "text": "LinkedIn posts on autopilot. My own product, for a year.",
+   "text": "My own product. It wrote LinkedIn posts and published them on a schedule.",
    "show": "flow",
    "big": [
     [
@@ -642,6 +642,21 @@
    ]
   },
   {
+   "to": "2025-09-01",
+   "secs": 7,
+   "place": "nl",
+   "head": "80 files into documentation",
+   "text": "Degree finished, 16 hours a week that summer. I turned PDF, Word, Excel and PowerPoint files into documentation for 70 tables, checked against the live tables.",
+   "show": "docs",
+   "cap": "Reading everything there was, in 3 languages",
+   "used": [
+    "Python",
+    "OpenAI API",
+    "Snowflake API",
+    "Azure"
+   ]
+  },
+  {
    "to": "2025-11-01",
    "secs": 7,
    "place": "nl",
@@ -660,7 +675,7 @@
     "Snowflake",
     "SQL"
    ],
-   "text": "Degree finished. 16 hours a week that summer, then full time. I built the check that made sure nothing broke when we moved our tables."
+   "text": "Full time from September. I built the check that made sure nothing broke when we moved our tables."
   },
   {
    "to": "2025-12-31",
@@ -684,7 +699,7 @@
    ]
   },
   {
-   "to": "2026-02-15",
+   "to": "2026-03-31",
    "secs": 6.5,
    "place": "nl",
    "head": "A day's work in an hour",
@@ -703,21 +718,6 @@
     "dbt",
     "Snowflake",
     "SQL"
-   ]
-  },
-  {
-   "to": "2026-03-31",
-   "secs": 6.5,
-   "place": "nl",
-   "head": "80 files into documentation",
-   "text": "PDF, Word, Excel and PowerPoint files, turned into documentation for 70 tables, checked against how those tables look today.",
-   "show": "docs",
-   "cap": "Reading everything there was, in 3 languages",
-   "used": [
-    "Python",
-    "OpenAI API",
-    "Snowflake API",
-    "Azure"
    ]
   },
   {
@@ -743,7 +743,7 @@
    "place": "nl",
    "shared": true,
    "head": "LinkedIn Meme Factory",
-   "text": "Posted memes by itself for 100 days. Almost nobody looked.",
+   "text": "Posted memes to LinkedIn by itself for 100 days.",
    "show": "days",
    "big": [
     [
@@ -769,7 +769,7 @@
    "place": "nl",
    "shared": true,
    "head": "A bot that learned to race",
-   "text": "29 experiments. This is a race it won, its two pods are coral.",
+   "text": "29 experiments. This is a race it won, in coral.",
    "show": "race",
    "alt": "One race the bot won, its two pods in coral",
    "big": [
@@ -812,7 +812,7 @@
    "secs": 7,
    "place": "all",
    "head": "That's the story so far",
-   "text": "The longer versions of most of this are on my blog.",
+   "text": "More on my blog.",
    "link": [
     "https://hiwafeizi.com/blog/",
     "Blog"
